@@ -1,0 +1,261 @@
+{
+  "meta": {
+    "filename": "solar_inverter_48v_2kw.kicad_pro",
+    "version": 1
+  },
+  "sheets": [
+    [
+      "368cdf8d-f3ad-5fbe-bde3-628f5f52f71c",
+      "Root"
+    ],
+    [
+      "a9268785-100b-5c5e-bd23-367f3af838de",
+      "48 V to 120 V AC 2 kW pure sine inverter"
+    ]
+  ],
+  "erc": {
+    "rule_severities": {
+      "ground_pin_not_ground": "ignore"
+    }
+  },
+  "board": {
+    "design_settings": {
+      "rules": {
+        "min_clearance": 0.15,
+        "min_track_width": 0.15,
+        "min_via_diameter": 0.5,
+        "min_through_hole_diameter": 0.3,
+        "min_via_annular_width": 0.13,
+        "min_copper_edge_clearance": 0.3,
+        "min_hole_clearance": 0.25,
+        "min_hole_to_hole": 0.25,
+        "min_resolved_spokes": 1,
+        "min_text_height": 0.8,
+        "min_text_thickness": 0.08
+      },
+      "rule_severities": {}
+    }
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "name": "Default",
+        "track_width": 0.15,
+        "clearance": 0.15,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "bus_width": 12,
+        "wire_width": 6,
+        "line_style": 0,
+        "priority": 2147483647,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)"
+      },
+      {
+        "name": "Power",
+        "track_width": 1.5,
+        "clearance": 0.2,
+        "via_diameter": 1.0,
+        "via_drill": 0.5,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "bus_width": 12,
+        "wire_width": 6,
+        "line_style": 0,
+        "priority": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)"
+      },
+      {
+        "name": "HV",
+        "track_width": 1.5,
+        "clearance": 1.0,
+        "via_diameter": 1.2,
+        "via_drill": 0.6,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "bus_width": 12,
+        "wire_width": 6,
+        "line_style": 0,
+        "priority": 1,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)"
+      },
+      {
+        "name": "HVlocal",
+        "track_width": 1.0,
+        "clearance": 0.5,
+        "via_diameter": 1.0,
+        "via_drill": 0.5,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "bus_width": 12,
+        "wire_width": 6,
+        "line_style": 0,
+        "priority": 2,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)"
+      },
+      {
+        "name": "Signal15",
+        "track_width": 0.4,
+        "clearance": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "bus_width": 12,
+        "wire_width": 6,
+        "line_style": 0,
+        "priority": 3,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)"
+      }
+    ],
+    "netclass_patterns": [
+      {
+        "netclass": "Power",
+        "pattern": "BAT+"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "BAT_N"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VIN"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "MID"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "SW_A"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "SW_B"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "PRI_A"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "HVP"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "AC_L"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "AC_N"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "SEC_A"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "SEC_B"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "RECT_P"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "SNB"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "PE"
+      },
+      {
+        "netclass": "HVlocal",
+        "pattern": "HVN"
+      },
+      {
+        "netclass": "HVlocal",
+        "pattern": "SW_HF"
+      },
+      {
+        "netclass": "HVlocal",
+        "pattern": "SW_LF"
+      },
+      {
+        "netclass": "HVlocal",
+        "pattern": "LINE_F"
+      },
+      {
+        "netclass": "HVlocal",
+        "pattern": "LOUT_A"
+      },
+      {
+        "netclass": "Signal15",
+        "pattern": "+15V"
+      },
+      {
+        "netclass": "Signal15",
+        "pattern": "+15V_GD"
+      },
+      {
+        "netclass": "Signal15",
+        "pattern": "RLY_N"
+      },
+      {
+        "netclass": "Signal15",
+        "pattern": "FAN_N"
+      },
+      {
+        "netclass": "Signal15",
+        "pattern": "BOOT_*"
+      },
+      {
+        "netclass": "Signal15",
+        "pattern": "GH_*"
+      },
+      {
+        "netclass": "Signal15",
+        "pattern": "GL_*"
+      },
+      {
+        "netclass": "Signal15",
+        "pattern": "GD_*"
+      },
+      {
+        "netclass": "Signal15",
+        "pattern": "SW_HF_K"
+      },
+      {
+        "netclass": "Signal15",
+        "pattern": "SW_LF_K"
+      }
+    ],
+    "meta": {
+      "version": 4
+    }
+  },
+  "text_variables": {
+    "STACKUP": "JLC04161H-7628"
+  }
+}

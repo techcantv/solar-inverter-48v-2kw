@@ -1,0 +1,610 @@
+# Product Studio config for Solar inverter 48V 2kW (made by product_studio.py --init product on 2026-12-21; every key: README.md).
+# The circuit is code (hardware/gen_sch.py), the board is code (hardware/gen_pcb.py); both build on the shared
+# npi package in Product Studio (https://product-studio.ca). Open the dashboard from the hub, or:
+#     ProductStudio studio studio.toml
+
+[project]
+name = "Solar inverter 48V 2kW"
+subtitle = "rev {product.rev} · Design a high-quality 48V DC to 120V AC pure sine wave…"
+tidy = false                    # npi.sch draws the sheet in framed, wired blocks: keep that drawing (tidy redraws it as labels)
+
+[product]
+rev = "B"                       # board revision
+version = "1"                   # product version
+phase = "concept"               # concept | proto | evt | dvt | pvt | production
+quantities = [1, 10, 100]       # what DFA and cost evaluate; the first is the prototype run
+fab = "jlcpcb-4l"               # PCB manufacturer profile (profiles/): 4 layers, GND plane on In1 (gen_pcb.py LAYERS).
+                                # Two layers: "jlcpcb-2l" here, profile below and LAYERS = 2 in hardware/gen_pcb.py
+assembly = "jlcpcb"
+mech = "fdm"
+creepage = "B4"                 # IPC-2221B column: the HV side is conformal-coated (docs/safety.md); the 48 V <-> HV
+                                # isolation is the 6.4 mm barrier + rated isolators, not this table
+parts = "parts.toml"
+requirements = "requirements.toml"
+# release_gate = "warn"         # warn (default): release, but mark it | strict: refuse unmet requirements / phase concept
+
+[profile]                       # rev B: the power and creepage checks stop the build too
+gating = ["schematic", "pcb", "drc", "dfm", "creepage", "dfa", "power", "power-surge", "cost", "fab", "release"]
+# [profile]                     # the day-one profile: in phase concept only these steps (ids or kinds) gate the order
+# gating = ["schematic", "pcb", "drc", "dfm", "dfa", "cost", "fab", "release"]   # the default; "all" = every step
+#                               # the others run and report, their failure blocks nothing, their tabs go to "More"
+
+[board]                         # the outline (hardware/gen_pcb.py reads it; README: Board recipes)
+recipe = "rect"                 # rect | pi_hat | feather | qwiic | dip: a form factor's outline, holes and headers
+size = [258, 204]               # mm: battery side x < 117.3, isolation barrier 117.3..123.7, HV side x > 123.7
+                                # (204 tall: the two output relays straddle the barrier below the isolators)
+holes = 6                       # rect: the H parts (M4, bonded to PE / chassis) 6 mm in from each corner
+# refs = { gpio = "J3" }        # which part fills a recipe slot, when its footprint does not say
+
+[placement]                     # the floorplan: pins for what must be somewhere, the optimizer for the rest
+mode = "optimize"               # "bands": placement_groups.json in bands instead
+# switching loops (all pinned below; listed so the placer and the reports know them): the four PSFB half-bridge
+# cells with their three 2.2 uF each, the SiC HF leg and the LF leg with their 630 V caps
+hot_loops = [["C26", "C27", "C28", "Q6", "Q8"], ["C29", "C30", "C102", "Q7", "Q9"],
+             ["C31", "C32", "C33", "Q10", "Q12"], ["C34", "C35", "C103", "Q11", "Q13"],
+             ["C61", "C62", "Q14", "Q15"], ["C104", "C105", "Q16", "Q17"]]
+hot_loop_weight = 25.0               # the PSFB legs switch 50 A: their decoupling must sit on the FETs
+keepouts = [[117.3, 0, 123.7, 204],  # the isolation barrier: only the pinned isolators straddle it
+            [123.7, 0, 162, 3],       # the "DANGER 230 V DC / 120 V AC" silkscreen label
+            # the high-current pour regions (hardware/gen_pcb.py REGIONS): only their pinned parts go there
+            [22, 1, 49, 17], [0.5, 1, 21.4, 18], [0.5, 17, 11.6, 39], [0.5, 38.5, 100, 79.4],
+            # rev B PSFB block: the eight TOLLs, their cell caps, the switch-node bands, the bolt pads J3 / J5 and
+            # the PRI_A column (J4, D4, D5) between the legs
+            [3.5, 78.5, 108.6, 112.2], [3.5, 102, 17.5, 124.6], [59, 102, 72.8, 124.6], [50, 95.9, 61.5, 146],
+            [0.5, 146, 37.4, 182],
+            # (the HVP region is left open: its divider, bleeder and 630 V caps sit on their own pour)
+            [124.5, 3, 253, 22], [241, 12, 253, 186], [131, 112, 152, 133.6],
+            [124.5, 134.4, 192, 158.6], [124.5, 159.4, 156, 171.4], [124.5, 172.2, 253, 186],
+            [124.5, 187, 160, 203.5], [164.5, 188, 180, 203.5]]
+# gen_pcb.py places the HV side and the battery side in two optimizer passes, each kept out of the other side.
+# The judge would route candidates without the barrier's rule areas (it took parts across it), so it is off.
+judge = false
+group_weight = 0.5                   # parts of one schematic block pull together (keeps HV parts on the HV side)
+weights = { "SW_*" = 6, "VIN" = 2, "SW_HF" = 6, "SW_LF" = 4 }
+
+[placement.pins]                # footprint origin, mm from the board's top-left corner; rot in degrees
+# Battery side (x < 117): the power path runs top to bottom through one pour region per net (gen_pcb.py
+# REGIONS): J1 BAT+ -> U1 -> VIN (bulk caps, PSFB drains) -> SW_A / SW_B (J3 / J5) ... GND -> Q3/Q4 -> MID ->
+# Q1/Q2 -> BAT_N (J2). The TOLL FETs sit at rot 90: drain tab up, source leads down.
+J1 = { x = 39, y = 9 }               # BAT+ (M5)
+U1 = { x = 20, y = 33 }              # input ACS758: IP- (VIN) tab x 13..21, IP+ (BAT+) x 23..31, at y 9.5..13.7
+C3 = { x = 6.5, y = 48 }             # 8 x 470 uF / 100 V, two rows in the VIN region
+C4 = { x = 26.5, y = 48 }
+C5 = { x = 46.5, y = 48 }
+C6 = { x = 66.5, y = 48 }
+C7 = { x = 6.5, y = 68 }
+C8 = { x = 26.5, y = 68 }
+C9 = { x = 46.5, y = 68 }
+C10 = { x = 66.5, y = 68 }
+D1 = { x = 90, y = 50 }              # 5.0SMDJ60A
+D2 = { x = 90, y = 62 }
+# PSFB bolt pads (rev B): SW_A at the left end of leg A's switch-node band, SW_B at the left end of leg B's, PRI_A
+# between the legs below the bands (lugs 17.5 mm apart: J4 and J5 ring lugs must not touch)
+J3 = { x = 10.5, y = 117.5 }         # SW_A  -> Lr (M5)
+J4 = { x = 55.6, y = 131 }           # PRI_A -> Lr / T1 primary start (M5)
+J5 = { x = 66, y = 118 }             # SW_B  -> T1 primary end (M5)
+D4 = { x = 55.6, y = 96, rot = 270 } # SS510 clamp VIN <- PRI_A (cathode in the VIN strip between the legs)
+D5 = { x = 55.6, y = 141.5, rot = 270 } # SS510 clamp PRI_A <- GND
+# Drivers under the middle of each leg, output pins (rot 90: pins 9-16) facing the FETs: OUTA (GH) at the left,
+# OUTB (GL) at the right. Gate traces 12 to about 37 mm (docs/review.md section 4.4).
+U6 = { x = 32, y = 121.5, rot = 90 } # UCC21520, leg A
+U7 = { x = 91, y = 121.5, rot = 90 } # UCC21520, leg B
+J2 = { x = 8, y = 163 }              # BAT- (M5)
+Q1 = { x = 24, y = 157, rot = 180 }  # battery switch: Q1/Q2 drain BAT_N (tab left), Q3/Q4 drain GND (tab right)
+Q2 = { x = 24, y = 169, rot = 180 }
+Q3 = { x = 40, y = 157 }
+Q4 = { x = 40, y = 169 }
+R8 = { x = 31, y = 180 }          # 47R 5W precharge, MID -> GND
+J16 = { x = 22, y = 198, rot = 90 }  # SWD
+J17 = { x = 38, y = 198, rot = 90 }  # UART
+J18 = { x = 50, y = 198, rot = 90 }  # REMOTE
+J6 = { x = 62, y = 197 }             # CT (on T1's secondary lead)
+J19 = { x = 75, y = 197 }            # NTC HV heatsink
+J20 = { x = 88, y = 197 }            # NTC T1
+J21 = { x = 101, y = 197 }           # FAN
+# PSFB power stage (rev B): one row of eight TOLLs at y 100, four half-bridge cells (hardware/gen_pcb.py CELLS).
+# In each cell the high side (rot 90: drain tab up = VIN, source leads down = SW) sits 11.95 mm left of its low
+# side (rot 270: source leads up = GND, drain tab down = SW). The high side's VIN tab and the low side's GND leads
+# meet at the top, where the cell's three 2.2 uF / 100 V (rot 0: VIN pad left, GND pad right) bridge them; the
+# switch node joins the two at the bottom. 13.2 mm between the cells of a leg: the low side's gate trace runs
+# down that gap. Bottom-side heatsink under the row (TOLL thermal vias + gap pad).
+Q6 = { x = 9.5, y = 100, rot = 90 }     # leg A cell 1 high side (VIN -> SW_A)
+Q8 = { x = 21.45, y = 100, rot = 270 }  # leg A cell 1 low side (SW_A -> GND)
+Q7 = { x = 34.65, y = 100, rot = 90 }   # leg A cell 2 high side
+Q9 = { x = 46.6, y = 100, rot = 270 }   # leg A cell 2 low side
+Q10 = { x = 65, y = 100, rot = 90 }     # leg B cell 1 high side (VIN -> SW_B)
+Q12 = { x = 76.95, y = 100, rot = 270 } # leg B cell 1 low side
+Q11 = { x = 90.15, y = 100, rot = 90 }  # leg B cell 2 high side
+Q13 = { x = 102.1, y = 100, rot = 270 } # leg B cell 2 low side
+# cell caps at x = high side + 5.975 (half way to the low side): VIN pad on the drain tab's copper column, GND pad
+# on the source leads' copper; stacked 4.5 mm apart, the first at the placement gap above the FETs
+C26 = { x = 15.475, y = 90.2 }
+C27 = { x = 15.475, y = 85.7 }
+C28 = { x = 15.475, y = 81.2 }
+C29 = { x = 40.625, y = 90.2 }
+C30 = { x = 40.625, y = 85.7 }
+C102 = { x = 40.625, y = 81.2 }
+C31 = { x = 70.975, y = 90.2 }
+C32 = { x = 70.975, y = 85.7 }
+C33 = { x = 70.975, y = 81.2 }
+C34 = { x = 96.125, y = 90.2 }
+C35 = { x = 96.125, y = 85.7 }
+C103 = { x = 96.125, y = 81.2 }
+U13 = { x = 41, y = 137.75, rot = 270 } # STM32G474 where the routed rev-B board had it (between U6 and J4, under leg A)
+C11 = { x = 40.75, y = 128.6 }       # VBAT_S filter cap at the MCU's PC1 (pin 9): the placer had it at the crowded left edge and VBAT_S went unrouted
+TH1 = { x = 44, y = 116 }            # heatsink-side NTC, just under leg A's switch-node band
+# barrier: the isolators straddle x = 118..123 (input side left)
+PS1 = { x = 114.5, y = 20 }          # MGJ2 gate supplies: pins 1-2 battery side, 5-7 HV side
+PS2 = { x = 114.5, y = 32 }
+PS3 = { x = 114.5, y = 44 }
+U9 = { x = 120.5, y = 60 }           # UCC21520, HF leg: pins 1-8 battery side
+U10 = { x = 120.5, y = 78 }          # UCC21520, LF leg
+U8 = { x = 120.5, y = 96, rot = 180 }    # AMC3330 bus voltage: pins 1-8 (HV) to the right
+U12 = { x = 120.5, y = 114, rot = 180 }  # AMC3330 output voltage
+U11 = { x = 113, y = 132, rot = 270 }    # ACS758 output current: signal pins left, current tabs right
+# output relays: coil pads (A1/A2, x + 2.54) battery side, contacts (13/14, x + 15.2 / 17.74) HV side,
+# 10.2 mm copper to copper across the barrier
+K1 = { x = 112.5, y = 158.5 }        # line (courtyard y -13.45..+14.45; U11's ends at y 143.7)
+K2 = { x = 112.5, y = 188 }          # neutral
+# HV side (x > 123): heatsink row along the top edge, magnetics bolt pads, AC output on the right edge
+D10 = { x = 128, y = 8 }             # SiC rectifier diodes, TO-220-2 on the HV heatsink
+D11 = { x = 140.5, y = 8 }
+D12 = { x = 153, y = 8 }
+D13 = { x = 165.5, y = 8 }
+Q14 = { x = 178, y = 8 }             # SiC HF leg, TO-247 on the HV heatsink
+Q15 = { x = 196, y = 8 }
+Q16 = { x = 214, y = 8 }             # CFD7 LF leg
+Q17 = { x = 232, y = 8 }
+# bolt pads under the pins of the net they belong to, each washer on its own net's copper (gen_pcb.py REGIONS)
+J9 = { x = 138.5, y = 28 }           # Lo in (RECT_P, M4)
+J7 = { x = 152, y = 28 }             # T1 SEC_A
+J8 = { x = 166, y = 28 }             # T1 SEC_B
+J10 = { x = 180, y = 28 }            # Lo out (HVP)
+J11 = { x = 195, y = 30 }            # Lout in (SW_HF)
+J12 = { x = 145, y = 121 }           # Lout out (LOUT_A), at the output ACS758's LOUT_A tab
+J13 = { x = 148.5, y = 165.5 }         # AC L (M5), next to K1's contact
+J14 = { x = 148, y = 196.5 }         # AC N, next to K2's contact
+J15 = { x = 172, y = 196.5 }         # PE
+C47 = { x = 182, y = 56 }            # 3 x 470 uF / 400 V in the HVP region (HVN through the In1 pour)
+C48 = { x = 220, y = 56 }
+C49 = { x = 182, y = 94 }
+C50 = { x = 212, y = 85 }            # 1 uF / 450 V films
+C51 = { x = 212, y = 97 }
+# HV bridge bypass (rev B): a 100 nF / 630 V 1812 at each end of each leg, right under the pins: C62 at Q14's
+# drain, C61 at Q15's source, C104 at Q16's drain, C105 at Q17's source (HVP pad left, HVN pad right). HVP on In2
+# and HVN on In1 run under each whole leg (gen_pcb.py REGIONS / VIA_PTS).
+C62 = { x = 183.45, y = 14.2 }
+C61 = { x = 208, y = 14.2 }
+C104 = { x = 219.45, y = 14.2 }
+C105 = { x = 243.5, y = 14.2 }
+# Kelvin net ties: the high-side gate supplies' 0V (SW_HF_K / SW_LF_K) meets the switch node at the source pin
+R94 = { x = 188.9, y = 14.2, rot = 270 }   # SW_HF (pin 1, up, to Q14 S) / SW_HF_K
+R95 = { x = 224.9, y = 14.2, rot = 270 }   # SW_LF (pin 1, up, to Q16 S) / SW_LF_K
+C46 = { x = 157.5, y = 17 }          # secondary RC snubber: SEC_A pad in the SEC_A region,
+R47 = { x = 166, y = 17 }         # R47's SEC_B pad in the SEC_B region (SNB between them)
+C78 = { x = 165, y = 150, rot = 270 } # X2 output caps: LINE_F pad in the LINE_F region, SW_LF pad in the SW_LF band
+C79 = { x = 183, y = 150, rot = 270 }
+
+[vars]
+py = "{kicad_python}"           # a Python that imports pcbnew (/usr/bin/python3, KiCad's on Windows, the app itself)
+hw = "{root}/hardware"
+out = "{build}"                 # the generators write where PRODUCT_STUDIO_BUILD points (the engine exports it)
+pcb = "{out}/solar_inverter_48v_2kw.kicad_pcb"
+sch = "{out}/solar_inverter_48v_2kw.kicad_sch"
+bom = "{out}/bom.csv"
+
+[builds]
+default = "{root}/hardware/solar_inverter_48v_2kw"
+dir = "{root}/builds"
+seed = ["solar_inverter_48v_2kw.kicad_pro"]
+
+[[steps]]
+id = "schematic"
+title = "Schematic"
+what = "gen_sch.py -> sheets, netlist parity, ERC, BOM"
+cmd = ["{py}", "-m", "npi.sch.check", "{hw}/gen_sch.py"]
+env = { PYTHONPATH = "{studio_home}" }
+inputs = ["{hw}/gen_sch.py", "{hw}/sch_lib.py", "{studio_home}/npi/sch/*.py"]
+outputs = ["{sch}", "{bom}", "{out}/placement_groups.json"]
+summary_regex = { parts = 'netlist: (\d+) components', nets = 'components, (\d+) nets', mismatches = 'mismatches: (.+)', erc = 'ERC: (\d+) violations' }
+ok_when = ["erc == 0", "mismatches == none"]
+
+[[steps]]
+id = "pinmap"
+title = "Pin map"
+what = "npi.fw.pinmap -> fw/pinmap.h, pinmap.json (+ .ioc / .overlay once the board has an MCU)"
+cmd = ["{py}", "-m", "npi.fw.pinmap", "--sch", "{sch}", "--out", "{root}/fw", "--name", "solar_inverter_48v_2kw"]
+env = { PYTHONPATH = "{studio_home}" }
+inputs = ["{out}/*.kicad_sch", "{studio_home}/npi/fw/pinmap.py"]
+outputs = ["{root}/fw/pinmap.h", "{root}/fw/pinmap.json"]
+summary_regex = { signals = '(\d+) signal pins', nets = '(\d+) nets' }
+
+[[steps]]
+id = "pcb"
+title = "Place & route"
+what = "gen_pcb.py -> 4-layer board (GND plane on In1), placement, pcbroute, GND pours, DRC"
+cmd = ["{py}", "{hw}/gen_pcb.py", "--work", "{out}/work"]
+env = { PYTHONPATH = "{studio_home}" }
+route_events = "{out}/work/route_events.jsonl"   # the Router tab's live view (exported as PCB_ROUTE_EVENTS)
+inputs = ["{hw}/gen_pcb.py", "{root}/studio.toml", "{out}/*.kicad_sch", "{out}/placement_groups.json", "{studio_home}/npi/pcb/*.py"]
+outputs = ["{pcb}"]
+summary_regex = { parts = 'saved \S+: (\d+) parts', errors = 'DRC: (\d+) errors', unconnected = '(\d+) unconnected, \d+ parity' }
+confirm = "Place and route the board again? This overwrites the board file (reload it in KiCad afterwards)."
+
+[[steps.options]]
+name = "mode"
+label = "Stages"
+help = "full = place and route; no-route = placement only (checks the floorplan)"
+values = ["full", "no-route"]
+args = { "no-route" = ["--no-route"] }
+
+[[steps.options]]
+name = "prestep"
+label = "Placement pre-step"
+help = "engine = the studio's own placer; PlaceNet = the learned placer's portfolio (argmax + 6 seeds, polished, pcbroute keeps the best, ~2 min with a GPU) as the engine's start; PlaceNet fast = 3 seeds (~1 min); Retrieval = the 5 most similar designer boards lend their placements, the best one routed against the engine's (no GPU, ~30 s). Without what a recipe needs, the engine's placement stays"
+values = ["engine", "PlaceNet", "PlaceNet fast", "Retrieval"]
+env = { "PlaceNet" = { PCB_PLACEMENT_PRESTEP = "placenet" }, "PlaceNet fast" = { PCB_PLACEMENT_PRESTEP = "placenet-fast" }, "Retrieval" = { PCB_PLACEMENT_PRESTEP = "retrieve" } }
+# offered only where the learned placer is installed (PLACENET_HOME, default ~/ai/motor/router/ml)
+when_exists = { "PlaceNet" = "{home}/ai/motor/router/ml/models/placenet.pt", "PlaceNet fast" = "{home}/ai/motor/router/ml/models/placenet.pt", "Retrieval" = "{home}/ai/motor/router/ml/data/retrieve_index.npz" }
+
+[[steps]]
+id = "drc"
+title = "DRC"
+kind = "kicad-drc"
+pcb = "{pcb}"
+sch = "{sch}"
+ok_when = ["errors == 0", "unconnected == 0", "parity == 0"]
+
+[[steps]]
+id = "replay"
+title = "Board replay"
+kind = "board-replay"
+pcb = "{pcb}"
+
+[[steps]]
+id = "fab"
+title = "Fab outputs"
+what = "npi.fab -> Gerbers zip, JLCPCB BOM + CPL, hand-solder list, renders"
+cmd = ["{py}", "-m", "npi.fab", "--pcb", "{pcb}", "--sch", "{sch}", "--out", "{out}/fab", "--name", "solar_inverter_48v_2kw"]
+env = { PYTHONPATH = "{studio_home}" }
+inputs = ["{pcb}", "{studio_home}/npi/fab/*.py"]
+outputs = ["{out}/fab/solar_inverter_48v_2kw_gerbers.zip", "{out}/fab/jlc_bom.csv", "{out}/fab/jlc_cpl.csv",
+           "{out}/fab/renders/front.png", "{out}/fab/renders/back.png"]
+requires = ["drc"]
+summary_regex = { parts = '\((\d+) parts in', lines = 'parts in (\d+) lines', hand = 'hand_solder.csv \((\d+)\)' }
+
+[[steps]]
+id = "dfm"
+title = "DFM"
+kind = "dfm"
+pcb = "{pcb}"
+profile = "jlcpcb-4l"           # profiles/jlcpcb-*.toml: the manufacturer's published capabilities; a board with
+                                # another layer count is checked against its sibling (jlcpcb-2l...): match_layers
+ok_when = ["high == 0"]
+
+[[steps]]
+id = "creepage"
+title = "Creepage"
+kind = "creepage"
+pcb = "{pcb}"
+# IPC-2221B Table 6-1 spacing between nets at different voltages ([[net]] entries in parts.toml or nets.toml).
+# B4 (external conductors, permanent polymer coating): the whole board, both sides, is conformal-coated after
+# assembly (docs/safety.md, assembly notes); only the battery-side bus-bar openings and the bolt pads are masked off.
+# The 48 V <-> HV isolation is the 6.4 mm barrier plus the rated isolators, not this table.
+condition = "B4"
+ok_when = ["high == 0"]
+
+[[steps]]
+id = "dfa"
+title = "DFA"
+kind = "dfa"
+pcb = "{pcb}"
+sch = "{sch}"
+bom = "{bom}"
+parts = "{root}/parts.toml"
+quantity = 10                   # boards: stock and minimum-order checks, parts cost
+ok_when = ["high == 0"]
+
+[[steps]]
+id = "dft"
+title = "DFT"
+kind = "dft"
+pcb = "{pcb}"
+sch = "{sch}"
+
+[[steps]]
+id = "si"
+title = "SI / EMC"
+kind = "si"
+pcb = "{pcb}"
+# targets = { USB = 90, ETH = 100 }   # ohms per net-class name (differential for pair nets, single-ended otherwise);
+#                                     # classes named USB, ETH, DDR, PCIE, HDMI, LVDS, CAN or "Z50" need no table
+
+[[steps]]
+id = "bringup"
+title = "Bring-up plan"
+kind = "bringup"                # {build}/test/bringup.md + bringup.json (the results form) from the netlist, the DFT
+sch = "{sch}"                   # test points, fw/pinmap.json, requirements.toml (verify = "test") and parts.toml
+# python3 -m npi.test.bringup --results builds/.../test/bringup.json --requirements requirements.toml  # measured -> reqs
+
+[[steps]]
+id = "prodtest"
+title = "Production test"
+kind = "prodtest"               # test/prodtest/prodtest.py (yours after the first run), label SVG, results log
+# bringup = "{build}/test/bringup.json"; dir = "{root}/test/prodtest" (defaults)
+
+[[steps]]
+id = "dfmea"
+title = "DFMEA"
+kind = "dfmea"
+pcb = "{pcb}"
+sch = "{sch}"
+worksheet = "{root}/dfmea.toml"      # the engineer's rows and edits, merged by id (start from {studio}/dfmea.generated.toml)
+
+
+[[steps]]
+id = "power"
+title = "Power nets"
+kind = "verify-power"
+pcb = "{pcb}"
+sch = "{sch}"
+# Continuous operating point: 2000 W out at the 44 V low-battery end (93 % -> 2150 W in): battery path 48.9 A,
+# PSFB switch nodes 51 A rms, secondary 9 A, HV bus / inverter / AC 16.7 A rms. PRI_A on the board only carries
+# the clamp diodes (the 51 A goes lug to lug on J4's bolt). The 4 kW / 5 s surge is the power-surge step below.
+# 2 oz outer / 1 oz inner copper (the fab order, docs/theory.md section 9).
+currents = { "BAT+" = 48.9, VIN = 48.9, BAT_N = 48.9, MID = 48.9, SW_A = 51.0, SW_B = 51.0, PRI_A = 5.0, SEC_A = 9.0, SEC_B = 9.0, RECT_P = 9.0, HVP = 16.7, HVN = 16.7, SW_HF = 16.7, SW_LF = 16.7, LOUT_A = 16.7, LINE_F = 16.7, AC_L = 16.7, AC_N = 16.7, "+15V" = 0.5, "+3V3" = 0.12 }
+voltages = { VIN = 44, "BAT+" = 44, HVP = 230, AC_L = 120, "+15V" = 15.8, "+3V3" = 3.3 }
+copper_oz = 2
+inner_oz = 1
+# where each high-current net's current really enters and leaves (part -> amps)
+sources = { "BAT+" = ["J1"], "VIN" = ["U1"], "SW_A" = ["J3"], "SW_B" = ["J5"], "BAT_N" = ["J2"], "MID" = ["Q1", "Q2"], "SEC_A" = ["J7"], "SEC_B" = ["J8"], "RECT_P" = ["J9"], "HVP" = ["J10"], "SW_HF" = ["J11"], "LOUT_A" = ["J12"], "LINE_F" = ["U11"], "SW_LF" = ["K2"], "AC_L" = ["J13"], "AC_N" = ["J14"] }
+loads = { "BAT+" = { "U1" = 48.9 }, "VIN" = { "Q6" = 12.22, "Q7" = 12.22, "Q10" = 12.22, "Q11" = 12.22 }, "SW_A" = { "Q8" = 25.5, "Q9" = 25.5 }, "SW_B" = { "Q12" = 25.5, "Q13" = 25.5 }, "BAT_N" = { "Q1" = 24.45, "Q2" = 24.45 }, "MID" = { "Q3" = 24.45, "Q4" = 24.45 }, "SEC_A" = { "D10" = 9 }, "SEC_B" = { "D11" = 9 }, "RECT_P" = { "D10" = 4.5, "D11" = 4.5 }, "HVP" = { "Q14" = 8.35, "Q16" = 8.35 }, "SW_HF" = { "Q14" = 16.7 }, "LOUT_A" = { "U11" = 16.7 }, "LINE_F" = { "K1" = 16.7 }, "SW_LF" = { "Q16" = 16.7 }, "AC_L" = { "K1" = 16.7 }, "AC_N" = { "K2" = 16.7 } }
+ok_when = ["high == 0"]
+# waive = [{ rule = "...", net = "...", note = "why" }]   # findings explained in docs/review.md
+
+[[steps]]
+id = "power-surge"
+title = "Power nets 4 kW"
+what = "npi.verify.power at the 4 kW / 5 s surge (hardware/power_surge.json): 40 K rise allowed for 5 s"
+cmd = ["{py}", "-m", "npi.verify.power", "--pcb", "{pcb}", "--sch", "{sch}", "--config", "{hw}/power_surge.json", "--out", "{studio}/surge"]
+env = { PYTHONPATH = "{studio_home}" }
+inputs = ["{pcb}", "{hw}/power_surge.json", "{studio_home}/npi/verify/power.py"]
+outputs = ["{studio}/surge/power.json", "{studio}/surge/power.md"]
+summary_regex = { high = '"high": (\d+)', medium = '"medium": (\d+)', waived = '"waived": (\d+)' }
+ok_when = ["high == 0"]
+[[steps]]
+id = "thermal"
+title = "Thermal"
+kind = "verify-thermal"
+pcb = "{pcb}"
+sch = "{sch}"
+currents = { "BAT+" = 48.9, VIN = 48.9, GND = 48.9, BAT_N = 48.9, MID = 48.9, SW_A = 51.0, SW_B = 51.0, PRI_A = 5.0, SEC_A = 9.0, SEC_B = 9.0, RECT_P = 9.0, HVP = 16.7, HVN = 16.7, SW_HF = 16.7, SW_LF = 16.7, LOUT_A = 16.7, LINE_F = 16.7, AC_L = 16.7, AC_N = 16.7, "+15V" = 0.5, "+3V3" = 0.12 }
+voltages = { VIN = 44, "BAT+" = 44, HVP = 230, AC_L = 120, "+15V" = 15.8, "+3V3" = 3.3 }
+ambient_c = 40                      # design ambient (requirements ENV-1)
+enclosure = "vented"                 # vented metal case, 60 mm fan on the HV heatsink above 50 C
+air_ms = 2
+ok_when = []
+# The board model does not see the two heatsinks: docs/theory.md has the heatsink and junction calculations.
+
+[[steps]]
+id = "cost"
+title = "Cost"
+kind = "cost"
+pcb = "{pcb}"
+sch = "{sch}"
+bom = "{bom}"
+quantities = [1, 10, 100]
+
+[[steps]]
+id = "mech"
+title = "Enclosure"
+kind = "mech"
+pcb = "{pcb}"
+parts = "{root}/parts.toml"
+process = "fdm"                 # profiles/mech-fdm.toml
+product_name = "Solar inverter 48V 2kW"
+rev = "A"
+ok_when = ["high == 0"]
+
+[[steps]]
+id = "cad"
+title = "3D files"
+kind = "kicad-3d"               # {out}/3d/: the board as STEP, GLB, WRL + a zip with the enclosure's STEP/STL
+pcb = "{pcb}"
+formats = ["step", "glb", "wrl"]   # also "stl"; parts without a 3D model are counted: ok_when = ["missing_models == 0"]
+
+[[steps]]
+id = "docs"
+title = "Documents"
+kind = "docs"                   # npi.docs in the venv: datasheet, manual, assembly and ordering guides from the
+sch = "{sch}"                   # pipeline's files (Markdown; PDF when typst is installed: scripts/get-typst.py)
+pcb = "{pcb}"
+bom = "{bom}"
+prose = "{root}/docs"           # intro.md, theory.md, safety.md: the prose you write; everything else is generated
+
+
+[[steps]]
+id = "trace"
+title = "Traceability"
+kind = "trace"                  # requirements.toml against the DFMEA rows, test points, test/bringup.json and docs/
+# requirements, dfmea, testpoints, bringup, mech, docs default to the steps above; ok_when = ["uncovered == 0"] to gate
+
+
+[[steps]]
+id = "release"
+title = "Release"
+kind = "release"                # release/rev-{product.rev}/: fabrication, assembly, review, docs, mechanical + zip
+# requires: every gated step above (default); tag = true also git-tags rev-X when the tree is clean.
+# The summary's `dirty` counts uncommitted changes in the product (gitignored build outputs and release/ excluded):
+# phase concept records them in release.json, from phase proto on the step refuses to release until they are committed.
+
+[[steps]]
+id = "order3d"
+title = "Enclosure order kit"
+kind = "order-3dp"              # the enclosure checked for JLC3DP (jlc3dp.com) and its kit in release/order3d-rev-X/:
+mech = "mech"                   # STL files, settings.txt, parts.csv, zip. Opens nothing, orders nothing: the Order
+qty = 1                         # enclosure tab opens the quote page; you upload and pay there
+# material = "9600 Resin"       # default from the mech step's process: fdm PLA-P Plastic, sla 9600 Resin, mjf PA12-HP Nylon
+# requires = ["mech"] and ok_when = ["blockers == 0"] are the defaults. Last in the pipeline, after the release:
+# a blocked enclosure order never holds the board's release back, and the kit is compared with the package
+
+[[steps]]
+id = "report"
+title = "Build report"
+kind = "report"                 # {build}/docs/build_report.pdf: every step's images (schematic sheets, copper layers,
+pcb = "{pcb}"                   # renders, maps, enclosure, figures, perspective 3D views) and the time each step took;
+sch = "{sch}"                   # extra = "{root}/docs/report_extra.json" adds hand-written rows (design time, fix rounds)
+
+[[views]]
+id = "board"
+title = "Board"
+type = "board"                  # the findings on the board (board_view.js); #board?f=<finding id> links to one
+files = ["{studio}/drc.json", "{studio}/dfm.json", "{studio}/creepage.json", "{studio}/dft.json", "{studio}/si.json"]
+geom = "{studio}/board_geom.json"   # written by the DRC step
+follow = "drc"
+
+[[views]]
+id = "router"
+title = "Router"
+type = "route"                  # the board filling in while the router runs (npi.pcb.route_events)
+follow = "pcb"
+
+[[views]]
+id = "placement"
+title = "Placement"
+type = "placement"              # the placement simulation as a graph (parts gather around their nets), replayable;
+file = "{out}/placement_sim.json"   # Board.optimize() writes it next to the board ([placement] mode = "optimize")
+follow = "pcb"
+
+[[views]]
+title = "Renders"
+type = "images"
+files = ["{out}/fab/renders/front.png", "{out}/fab/renders/back.png"]
+
+[[views]]
+title = "DRC"
+type = "findings"
+file = "{studio}/drc.json"
+stats = "{studio}/board_stats.json"
+
+[[views]]
+title = "DFM"
+type = "findings"
+file = "{studio}/dfm.json"
+
+[[views]]
+title = "Creepage"
+type = "findings"
+file = "{studio}/creepage.json"
+help = "IPC-2221B spacing between nets at different voltages; the pairs table is in creepage.json"
+
+[[views]]
+title = "DFA"
+type = "findings"
+file = "{studio}/dfa.json"
+help = "BOM against the parts database and JLCPCB's assembly rules; bom_review.csv is next to it"
+
+[[views]]
+title = "DFMEA"
+file = "{studio}/dfmea.md"
+help = "design FMEA: failure modes per part and rail with S/O/D and RPN; edit dfmea.toml to review, add actions or mark rows done"
+
+[[views]]
+title = "DFMEA findings"
+type = "findings"
+file = "{studio}/dfmea.json"
+
+[[views]]
+title = "DFT"
+type = "findings"
+file = "{studio}/dft.json"
+help = "probe access per rail and bus, debug header, current break, power LED; testpoints.csv is next to it"
+
+[[views]]
+title = "Power"
+type = "findings"
+file = "{studio}/power.json"
+help = "copper resistance, voltage drop, loss and the track / via / pour current limits of the power nets, and the switching-loop areas; power.md has the per-net table"
+[[views]]
+title = "Power map"
+type = "images"
+files = ["{studio}/power.png"]
+
+[[views]]
+title = "Thermal"
+type = "findings"
+file = "{studio}/thermal.json"
+help = "loss budget per part and the board's temperature; thermal.md has the part table"
+
+[[views]]
+title = "Thermal map"
+type = "images"
+files = ["{studio}/thermal.png"]
+
+[[views]]
+title = "SI / EMC"
+type = "findings"
+file = "{studio}/si.json"
+help = "impedance against the stackup, pair length and via matching, return-path splits, decoupling distance, switching hot loops"
+
+[[views]]
+title = "Bring-up"
+file = "{build}/test/bringup.md"
+help = "power-up order, expected rail voltages, supply limits, probe points and the requirement each step verifies; bringup.json next to it is the results form"
+
+[[views]]
+title = "Cost"
+file = "{studio}/cost.md"
+help = "JLCPCB estimate: PCB + assembly + parts per quantity (profiles/cost-jlcpcb.toml)"
+
+[[views]]
+title = "Enclosure"
+type = "images"
+files = ["{out}/mech/enclosure.png"]
+help = "the enclosure from the mech step (its family and process are set there); download its STEP and STL files from the 3D files tab"
+
+[[views]]
+id = "model3d"
+title = "3D view"
+type = "model3d"                # the cad step's GLB in three.js (orbit, presets, wireframe), with the enclosure's
+                                # enclosure.glb when the mech step wrote one; offline: python3 scripts/get-three.py
+
+[[views]]
+title = "3D files"
+type = "downloads"              # the 3d and mech steps' files, each a download (Board / Enclosure / Assembly / Bundle)
+
+[[views]]
+title = "Fit"
+type = "findings"
+file = "{out}/mech/fit.json"
+
+[[views]]
+id = "order3d"
+title = "Order enclosure"
+type = "order3d"                # the enclosure to a JLC3DP order: checks, material, estimate, kit, quote page, record
+
+[[views]]
+title = "Traceability"
+file = "{studio}/traceability.md"
+help = "per requirement: DFMEA rows, test points, bring-up results and documents that cover it; what traces to nothing"
+
+[[views]]
+title = "Traceability findings"
+type = "findings"
+file = "{studio}/traceability.json"
+
+[[views]]
+title = "Docs"
+file = "{out}/docs/datasheet.md"
+help = "the generated datasheet; manual.md, assembly.md, ordering.md, the PDFs and figures/ are next to it in the build's docs/ folder"
+
+[[views]]
+title = "Build report"
+type = "frame"
+file = "{build}/docs/build_report.pdf"
+help = "the report step's PDF: every generated image step by step, with the time each step took"
+
+[[views]]
+title = "README"
+file = "{root}/README.md"
+

@@ -1,0 +1,147 @@
+{
+ "_note": "4000 W for 5 s at the 44 V low-battery end, 92 % -> 4350 W in. Read by the power-surge step (studio.toml). rise_k 40: the limit for a 5 s pulse; the pours' thermal time constant is longer than 5 s, so the steady-state IPC figure overstates the rise (docs/review.md).",
+ "currents": {
+  "BAT+": 98.8,
+  "VIN": 98.8,
+  "BAT_N": 98.8,
+  "MID": 98.8,
+  "SW_A": 104.0,
+  "SW_B": 104.0,
+  "PRI_A": 10.0,
+  "SEC_A": 18.0,
+  "SEC_B": 18.0,
+  "RECT_P": 18.0,
+  "HVP": 33.3,
+  "HVN": 33.3,
+  "SW_HF": 33.3,
+  "SW_LF": 33.3,
+  "LOUT_A": 33.3,
+  "LINE_F": 33.3,
+  "AC_L": 33.3,
+  "AC_N": 33.3,
+  "+15V": 0.5,
+  "+3V3": 0.12
+ },
+ "voltages": {
+  "VIN": 44,
+  "BAT+": 44,
+  "HVP": 230,
+  "AC_L": 120,
+  "+15V": 15.8,
+  "+3V3": 3.3
+ },
+ "copper_oz": 2,
+ "inner_oz": 1,
+ "rise_k": 40,
+ "waive": [],
+ "sources": {
+  "BAT+": [
+   "J1"
+  ],
+  "VIN": [
+   "U1"
+  ],
+  "SW_A": [
+   "J3"
+  ],
+  "SW_B": [
+   "J5"
+  ],
+  "BAT_N": [
+   "J2"
+  ],
+  "MID": [
+   "Q1",
+   "Q2"
+  ],
+  "SEC_A": [
+   "J7"
+  ],
+  "SEC_B": [
+   "J8"
+  ],
+  "RECT_P": [
+   "J9"
+  ],
+  "HVP": [
+   "J10"
+  ],
+  "SW_HF": [
+   "J11"
+  ],
+  "LOUT_A": [
+   "J12"
+  ],
+  "LINE_F": [
+   "U11"
+  ],
+  "SW_LF": [
+   "K2"
+  ],
+  "AC_L": [
+   "J13"
+  ],
+  "AC_N": [
+   "J14"
+  ]
+ },
+ "loads": {
+  "BAT+": {
+   "U1": 98.8
+  },
+  "VIN": {
+   "Q6": 24.7,
+   "Q7": 24.7,
+   "Q10": 24.7,
+   "Q11": 24.7
+  },
+  "SW_A": {
+   "Q8": 52.0,
+   "Q9": 52.0
+  },
+  "SW_B": {
+   "Q12": 52.0,
+   "Q13": 52.0
+  },
+  "BAT_N": {
+   "Q1": 49.4,
+   "Q2": 49.4
+  },
+  "MID": {
+   "Q3": 49.4,
+   "Q4": 49.4
+  },
+  "SEC_A": {
+   "D10": 18
+  },
+  "SEC_B": {
+   "D11": 18
+  },
+  "RECT_P": {
+   "D10": 9.0,
+   "D11": 9.0
+  },
+  "HVP": {
+   "Q14": 16.65,
+   "Q16": 16.65
+  },
+  "SW_HF": {
+   "Q14": 33.3
+  },
+  "LOUT_A": {
+   "U11": 33.3
+  },
+  "LINE_F": {
+   "K1": 33.3
+  },
+  "SW_LF": {
+   "Q16": 33.3
+  },
+  "AC_L": {
+   "K1": 33.3
+  },
+  "AC_N": {
+   "K2": 33.3
+  }
+ }
+}

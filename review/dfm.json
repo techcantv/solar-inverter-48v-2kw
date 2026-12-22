@@ -1,0 +1,1243 @@
+{
+ "source": "dfm",
+ "profile": "jlcpcb-4l",
+ "target": "hardware/solar_inverter_48v_2kw/solar_inverter_48v_2kw.kicad_pcb",
+ "date": "2026-12-21T21:33:30",
+ "violations": [
+  {
+   "type": "dfm.via-in-pad",
+   "severity": "warning",
+   "level": "medium",
+   "description": "14 vias inside SMD pads (Q12, Q13, Q4, Q8, Q9): order the filled & capped via option (extra cost), else the solder wicks into the hole \u00b7 fix: move the via out of the pad, or order the filled & capped (via-in-pad) option",
+   "items": [
+    {
+     "description": "Q12, Q13, Q4, Q8, Q9",
+     "pos": {
+      "x": 47.725,
+      "y": 173.348
+     }
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "Q12",
+    "Q13",
+    "Q4",
+    "Q8",
+    "Q9"
+   ],
+   "net": "",
+   "fix": "move the via out of the pad, or order the filled & capped (via-in-pad) option",
+   "count": 14,
+   "pos": {
+    "x": 47.725,
+    "y": 173.348
+   }
+  },
+  {
+   "type": "dfm.annular-ring/recommended",
+   "severity": "warning",
+   "level": "medium",
+   "description": "8 \u00d7 pad 1 of H4: annular ring 0.150 mm is under the recommended 0.2 mm (minimum 0.15) \u00b7 fix: enlarge the pad or shrink the drill so the ring meets the minimum",
+   "items": [
+    {
+     "description": "H4",
+     "pos": {
+      "x": 248.775,
+      "y": 198.0
+     }
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "H4"
+   ],
+   "net": "",
+   "fix": "enlarge the pad or shrink the drill so the ring meets the minimum",
+   "pos": {
+    "x": 248.775,
+    "y": 198.0
+   },
+   "count": 8
+  },
+  {
+   "type": "dfm.annular-ring/recommended",
+   "severity": "warning",
+   "level": "medium",
+   "description": "8 \u00d7 pad 1 of J5: annular ring 0.150 mm is under the recommended 0.2 mm (minimum 0.15) \u00b7 fix: enlarge the pad or shrink the drill so the ring meets the minimum",
+   "items": [
+    {
+     "description": "J5",
+     "pos": {
+      "x": 62.025,
+      "y": 118.0
+     }
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "J5"
+   ],
+   "net": "",
+   "fix": "enlarge the pad or shrink the drill so the ring meets the minimum",
+   "pos": {
+    "x": 62.025,
+    "y": 118.0
+   },
+   "count": 8
+  },
+  {
+   "type": "dfm.annular-ring/recommended",
+   "severity": "warning",
+   "level": "medium",
+   "description": "16 \u00d7 pad 4 of U1: annular ring 0.150 mm is under the recommended 0.2 mm (minimum 0.15) \u00b7 fix: enlarge the pad or shrink the drill so the ring meets the minimum",
+   "items": [
+    {
+     "description": "U1",
+     "pos": {
+      "x": 22.96,
+      "y": 10.97
+     }
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "U1"
+   ],
+   "net": "",
+   "fix": "enlarge the pad or shrink the drill so the ring meets the minimum",
+   "pos": {
+    "x": 22.96,
+    "y": 10.97
+   },
+   "count": 16
+  },
+  {
+   "type": "dfm.annular-ring/recommended",
+   "severity": "warning",
+   "level": "medium",
+   "description": "16 \u00d7 pad 5 of U1: annular ring 0.150 mm is under the recommended 0.2 mm (minimum 0.15) \u00b7 fix: enlarge the pad or shrink the drill so the ring meets the minimum",
+   "items": [
+    {
+     "description": "U1",
+     "pos": {
+      "x": 12.96,
+      "y": 10.97
+     }
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "U1"
+   ],
+   "net": "",
+   "fix": "enlarge the pad or shrink the drill so the ring meets the minimum",
+   "pos": {
+    "x": 12.96,
+    "y": 10.97
+   },
+   "count": 16
+  },
+  {
+   "type": "dfm.annular-ring/recommended",
+   "severity": "warning",
+   "level": "medium",
+   "description": "42 \u00d7 pad 3 of Q8: annular ring 0.150 mm is under the recommended 0.2 mm (minimum 0.15) \u00b7 fix: enlarge the pad or shrink the drill so the ring meets the minimum",
+   "items": [
+    {
+     "description": "Q8",
+     "pos": {
+      "x": 25.05,
+      "y": 99.33
+     }
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "Q8"
+   ],
+   "net": "",
+   "fix": "enlarge the pad or shrink the drill so the ring meets the minimum",
+   "pos": {
+    "x": 25.05,
+    "y": 99.33
+   },
+   "count": 42
+  },
+  {
+   "type": "dfm.annular-ring/recommended",
+   "severity": "warning",
+   "level": "medium",
+   "description": "42 \u00d7 pad 3 of Q2: annular ring 0.150 mm is under the recommended 0.2 mm (minimum 0.15) \u00b7 fix: enlarge the pad or shrink the drill so the ring meets the minimum",
+   "items": [
+    {
+     "description": "Q2",
+     "pos": {
+      "x": 24.67,
+      "y": 172.6
+     }
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "Q2"
+   ],
+   "net": "",
+   "fix": "enlarge the pad or shrink the drill so the ring meets the minimum",
+   "pos": {
+    "x": 24.67,
+    "y": 172.6
+   },
+   "count": 42
+  },
+  {
+   "type": "dfm.annular-ring/recommended",
+   "severity": "warning",
+   "level": "medium",
+   "description": "42 \u00d7 pad 3 of Q6: annular ring 0.150 mm is under the recommended 0.2 mm (minimum 0.15) \u00b7 fix: enlarge the pad or shrink the drill so the ring meets the minimum",
+   "items": [
+    {
+     "description": "Q6",
+     "pos": {
+      "x": 5.9,
+      "y": 100.67
+     }
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "Q6"
+   ],
+   "net": "",
+   "fix": "enlarge the pad or shrink the drill so the ring meets the minimum",
+   "pos": {
+    "x": 5.9,
+    "y": 100.67
+   },
+   "count": 42
+  },
+  {
+   "type": "dfm.annular-ring/recommended",
+   "severity": "warning",
+   "level": "medium",
+   "description": "42 \u00d7 pad 3 of Q11: annular ring 0.150 mm is under the recommended 0.2 mm (minimum 0.15) \u00b7 fix: enlarge the pad or shrink the drill so the ring meets the minimum",
+   "items": [
+    {
+     "description": "Q11",
+     "pos": {
+      "x": 86.55,
+      "y": 100.67
+     }
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "Q11"
+   ],
+   "net": "",
+   "fix": "enlarge the pad or shrink the drill so the ring meets the minimum",
+   "pos": {
+    "x": 86.55,
+    "y": 100.67
+   },
+   "count": 42
+  },
+  {
+   "type": "dfm.annular-ring/recommended",
+   "severity": "warning",
+   "level": "medium",
+   "description": "8 \u00d7 pad 1 of J15: annular ring 0.150 mm is under the recommended 0.2 mm (minimum 0.15) \u00b7 fix: enlarge the pad or shrink the drill so the ring meets the minimum",
+   "items": [
+    {
+     "description": "J15",
+     "pos": {
+      "x": 168.025,
+      "y": 196.5
+     }
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "J15"
+   ],
+   "net": "",
+   "fix": "enlarge the pad or shrink the drill so the ring meets the minimum",
+   "pos": {
+    "x": 168.025,
+    "y": 196.5
+   },
+   "count": 8
+  },
+  {
+   "type": "dfm.annular-ring/recommended",
+   "severity": "warning",
+   "level": "medium",
+   "description": "8 \u00d7 pad 1 of J9: annular ring 0.150 mm is under the recommended 0.2 mm (minimum 0.15) \u00b7 fix: enlarge the pad or shrink the drill so the ring meets the minimum",
+   "items": [
+    {
+     "description": "J9",
+     "pos": {
+      "x": 135.275,
+      "y": 28.0
+     }
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "J9"
+   ],
+   "net": "",
+   "fix": "enlarge the pad or shrink the drill so the ring meets the minimum",
+   "pos": {
+    "x": 135.275,
+    "y": 28.0
+   },
+   "count": 8
+  },
+  {
+   "type": "dfm.annular-ring/recommended",
+   "severity": "warning",
+   "level": "medium",
+   "description": "8 \u00d7 pad 1 of J13: annular ring 0.150 mm is under the recommended 0.2 mm (minimum 0.15) \u00b7 fix: enlarge the pad or shrink the drill so the ring meets the minimum",
+   "items": [
+    {
+     "description": "J13",
+     "pos": {
+      "x": 144.525,
+      "y": 165.5
+     }
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "J13"
+   ],
+   "net": "",
+   "fix": "enlarge the pad or shrink the drill so the ring meets the minimum",
+   "pos": {
+    "x": 144.525,
+    "y": 165.5
+   },
+   "count": 8
+  },
+  {
+   "type": "dfm.annular-ring/recommended",
+   "severity": "warning",
+   "level": "medium",
+   "description": "42 \u00d7 pad 3 of Q1: annular ring 0.150 mm is under the recommended 0.2 mm (minimum 0.15) \u00b7 fix: enlarge the pad or shrink the drill so the ring meets the minimum",
+   "items": [
+    {
+     "description": "Q1",
+     "pos": {
+      "x": 24.67,
+      "y": 160.6
+     }
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "Q1"
+   ],
+   "net": "",
+   "fix": "enlarge the pad or shrink the drill so the ring meets the minimum",
+   "pos": {
+    "x": 24.67,
+    "y": 160.6
+   },
+   "count": 42
+  },
+  {
+   "type": "dfm.annular-ring/recommended",
+   "severity": "warning",
+   "level": "medium",
+   "description": "8 \u00d7 pad 1 of J14: annular ring 0.150 mm is under the recommended 0.2 mm (minimum 0.15) \u00b7 fix: enlarge the pad or shrink the drill so the ring meets the minimum",
+   "items": [
+    {
+     "description": "J14",
+     "pos": {
+      "x": 144.025,
+      "y": 196.5
+     }
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "J14"
+   ],
+   "net": "",
+   "fix": "enlarge the pad or shrink the drill so the ring meets the minimum",
+   "pos": {
+    "x": 144.025,
+    "y": 196.5
+   },
+   "count": 8
+  },
+  {
+   "type": "dfm.annular-ring/recommended",
+   "severity": "warning",
+   "level": "medium",
+   "description": "8 \u00d7 pad 1 of J8: annular ring 0.150 mm is under the recommended 0.2 mm (minimum 0.15) \u00b7 fix: enlarge the pad or shrink the drill so the ring meets the minimum",
+   "items": [
+    {
+     "description": "J8",
+     "pos": {
+      "x": 162.775,
+      "y": 28.0
+     }
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "J8"
+   ],
+   "net": "",
+   "fix": "enlarge the pad or shrink the drill so the ring meets the minimum",
+   "pos": {
+    "x": 162.775,
+    "y": 28.0
+   },
+   "count": 8
+  },
+  {
+   "type": "dfm.annular-ring/recommended",
+   "severity": "warning",
+   "level": "medium",
+   "description": "8 \u00d7 pad 1 of J10: annular ring 0.150 mm is under the recommended 0.2 mm (minimum 0.15) \u00b7 fix: enlarge the pad or shrink the drill so the ring meets the minimum",
+   "items": [
+    {
+     "description": "J10",
+     "pos": {
+      "x": 176.775,
+      "y": 28.0
+     }
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "J10"
+   ],
+   "net": "",
+   "fix": "enlarge the pad or shrink the drill so the ring meets the minimum",
+   "pos": {
+    "x": 176.775,
+    "y": 28.0
+   },
+   "count": 8
+  },
+  {
+   "type": "dfm.annular-ring/recommended",
+   "severity": "warning",
+   "level": "medium",
+   "description": "42 \u00d7 pad 3 of Q13: annular ring 0.150 mm is under the recommended 0.2 mm (minimum 0.15) \u00b7 fix: enlarge the pad or shrink the drill so the ring meets the minimum",
+   "items": [
+    {
+     "description": "Q13",
+     "pos": {
+      "x": 105.7,
+      "y": 99.33
+     }
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "Q13"
+   ],
+   "net": "",
+   "fix": "enlarge the pad or shrink the drill so the ring meets the minimum",
+   "pos": {
+    "x": 105.7,
+    "y": 99.33
+   },
+   "count": 42
+  },
+  {
+   "type": "dfm.annular-ring/recommended",
+   "severity": "warning",
+   "level": "medium",
+   "description": "8 \u00d7 pad 1 of J4: annular ring 0.150 mm is under the recommended 0.2 mm (minimum 0.15) \u00b7 fix: enlarge the pad or shrink the drill so the ring meets the minimum",
+   "items": [
+    {
+     "description": "J4",
+     "pos": {
+      "x": 51.625,
+      "y": 131.0
+     }
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "J4"
+   ],
+   "net": "",
+   "fix": "enlarge the pad or shrink the drill so the ring meets the minimum",
+   "pos": {
+    "x": 51.625,
+    "y": 131.0
+   },
+   "count": 8
+  },
+  {
+   "type": "dfm.annular-ring/recommended",
+   "severity": "warning",
+   "level": "medium",
+   "description": "8 \u00d7 pad 1 of J11: annular ring 0.150 mm is under the recommended 0.2 mm (minimum 0.15) \u00b7 fix: enlarge the pad or shrink the drill so the ring meets the minimum",
+   "items": [
+    {
+     "description": "J11",
+     "pos": {
+      "x": 191.775,
+      "y": 30.0
+     }
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "J11"
+   ],
+   "net": "",
+   "fix": "enlarge the pad or shrink the drill so the ring meets the minimum",
+   "pos": {
+    "x": 191.775,
+    "y": 30.0
+   },
+   "count": 8
+  },
+  {
+   "type": "dfm.annular-ring/recommended",
+   "severity": "warning",
+   "level": "medium",
+   "description": "8 \u00d7 pad 1 of J12: annular ring 0.150 mm is under the recommended 0.2 mm (minimum 0.15) \u00b7 fix: enlarge the pad or shrink the drill so the ring meets the minimum",
+   "items": [
+    {
+     "description": "J12",
+     "pos": {
+      "x": 141.775,
+      "y": 121.0
+     }
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "J12"
+   ],
+   "net": "",
+   "fix": "enlarge the pad or shrink the drill so the ring meets the minimum",
+   "pos": {
+    "x": 141.775,
+    "y": 121.0
+   },
+   "count": 8
+  },
+  {
+   "type": "dfm.annular-ring/recommended",
+   "severity": "warning",
+   "level": "medium",
+   "description": "8 \u00d7 pad 1 of J3: annular ring 0.150 mm is under the recommended 0.2 mm (minimum 0.15) \u00b7 fix: enlarge the pad or shrink the drill so the ring meets the minimum",
+   "items": [
+    {
+     "description": "J3",
+     "pos": {
+      "x": 6.525,
+      "y": 117.5
+     }
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "J3"
+   ],
+   "net": "",
+   "fix": "enlarge the pad or shrink the drill so the ring meets the minimum",
+   "pos": {
+    "x": 6.525,
+    "y": 117.5
+   },
+   "count": 8
+  },
+  {
+   "type": "dfm.annular-ring/recommended",
+   "severity": "warning",
+   "level": "medium",
+   "description": "8 \u00d7 pad 1 of H2: annular ring 0.150 mm is under the recommended 0.2 mm (minimum 0.15) \u00b7 fix: enlarge the pad or shrink the drill so the ring meets the minimum",
+   "items": [
+    {
+     "description": "H2",
+     "pos": {
+      "x": 248.775,
+      "y": 6.0
+     }
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "H2"
+   ],
+   "net": "",
+   "fix": "enlarge the pad or shrink the drill so the ring meets the minimum",
+   "pos": {
+    "x": 248.775,
+    "y": 6.0
+   },
+   "count": 8
+  },
+  {
+   "type": "dfm.annular-ring/recommended",
+   "severity": "warning",
+   "level": "medium",
+   "description": "42 \u00d7 pad 3 of Q12: annular ring 0.150 mm is under the recommended 0.2 mm (minimum 0.15) \u00b7 fix: enlarge the pad or shrink the drill so the ring meets the minimum",
+   "items": [
+    {
+     "description": "Q12",
+     "pos": {
+      "x": 80.55,
+      "y": 99.33
+     }
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "Q12"
+   ],
+   "net": "",
+   "fix": "enlarge the pad or shrink the drill so the ring meets the minimum",
+   "pos": {
+    "x": 80.55,
+    "y": 99.33
+   },
+   "count": 42
+  },
+  {
+   "type": "dfm.annular-ring/recommended",
+   "severity": "warning",
+   "level": "medium",
+   "description": "42 \u00d7 pad 3 of Q3: annular ring 0.150 mm is under the recommended 0.2 mm (minimum 0.15) \u00b7 fix: enlarge the pad or shrink the drill so the ring meets the minimum",
+   "items": [
+    {
+     "description": "Q3",
+     "pos": {
+      "x": 39.33,
+      "y": 153.4
+     }
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "Q3"
+   ],
+   "net": "",
+   "fix": "enlarge the pad or shrink the drill so the ring meets the minimum",
+   "pos": {
+    "x": 39.33,
+    "y": 153.4
+   },
+   "count": 42
+  },
+  {
+   "type": "dfm.annular-ring/recommended",
+   "severity": "warning",
+   "level": "medium",
+   "description": "8 \u00d7 pad 1 of J7: annular ring 0.150 mm is under the recommended 0.2 mm (minimum 0.15) \u00b7 fix: enlarge the pad or shrink the drill so the ring meets the minimum",
+   "items": [
+    {
+     "description": "J7",
+     "pos": {
+      "x": 148.775,
+      "y": 28.0
+     }
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "J7"
+   ],
+   "net": "",
+   "fix": "enlarge the pad or shrink the drill so the ring meets the minimum",
+   "pos": {
+    "x": 148.775,
+    "y": 28.0
+   },
+   "count": 8
+  },
+  {
+   "type": "dfm.annular-ring/recommended",
+   "severity": "warning",
+   "level": "medium",
+   "description": "42 \u00d7 pad 3 of Q10: annular ring 0.150 mm is under the recommended 0.2 mm (minimum 0.15) \u00b7 fix: enlarge the pad or shrink the drill so the ring meets the minimum",
+   "items": [
+    {
+     "description": "Q10",
+     "pos": {
+      "x": 61.4,
+      "y": 100.67
+     }
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "Q10"
+   ],
+   "net": "",
+   "fix": "enlarge the pad or shrink the drill so the ring meets the minimum",
+   "pos": {
+    "x": 61.4,
+    "y": 100.67
+   },
+   "count": 42
+  },
+  {
+   "type": "dfm.annular-ring/recommended",
+   "severity": "warning",
+   "level": "medium",
+   "description": "8 \u00d7 pad 1 of J2: annular ring 0.150 mm is under the recommended 0.2 mm (minimum 0.15) \u00b7 fix: enlarge the pad or shrink the drill so the ring meets the minimum",
+   "items": [
+    {
+     "description": "J2",
+     "pos": {
+      "x": 4.025,
+      "y": 163.0
+     }
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "J2"
+   ],
+   "net": "",
+   "fix": "enlarge the pad or shrink the drill so the ring meets the minimum",
+   "pos": {
+    "x": 4.025,
+    "y": 163.0
+   },
+   "count": 8
+  },
+  {
+   "type": "dfm.annular-ring/recommended",
+   "severity": "warning",
+   "level": "medium",
+   "description": "8 \u00d7 pad 1 of H3: annular ring 0.150 mm is under the recommended 0.2 mm (minimum 0.15) \u00b7 fix: enlarge the pad or shrink the drill so the ring meets the minimum",
+   "items": [
+    {
+     "description": "H3",
+     "pos": {
+      "x": 2.775,
+      "y": 198.0
+     }
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "H3"
+   ],
+   "net": "",
+   "fix": "enlarge the pad or shrink the drill so the ring meets the minimum",
+   "pos": {
+    "x": 2.775,
+    "y": 198.0
+   },
+   "count": 8
+  },
+  {
+   "type": "dfm.annular-ring/recommended",
+   "severity": "warning",
+   "level": "medium",
+   "description": "8 \u00d7 pad 1 of H1: annular ring 0.150 mm is under the recommended 0.2 mm (minimum 0.15) \u00b7 fix: enlarge the pad or shrink the drill so the ring meets the minimum",
+   "items": [
+    {
+     "description": "H1",
+     "pos": {
+      "x": 2.775,
+      "y": 6.0
+     }
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "H1"
+   ],
+   "net": "",
+   "fix": "enlarge the pad or shrink the drill so the ring meets the minimum",
+   "pos": {
+    "x": 2.775,
+    "y": 6.0
+   },
+   "count": 8
+  },
+  {
+   "type": "dfm.annular-ring/recommended",
+   "severity": "warning",
+   "level": "medium",
+   "description": "16 \u00d7 pad 4 of U11: annular ring 0.150 mm is under the recommended 0.2 mm (minimum 0.15) \u00b7 fix: enlarge the pad or shrink the drill so the ring meets the minimum",
+   "items": [
+    {
+     "description": "U11",
+     "pos": {
+      "x": 135.03,
+      "y": 134.96
+     }
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "U11"
+   ],
+   "net": "",
+   "fix": "enlarge the pad or shrink the drill so the ring meets the minimum",
+   "pos": {
+    "x": 135.03,
+    "y": 134.96
+   },
+   "count": 16
+  },
+  {
+   "type": "dfm.annular-ring/recommended",
+   "severity": "warning",
+   "level": "medium",
+   "description": "16 \u00d7 pad 5 of U11: annular ring 0.150 mm is under the recommended 0.2 mm (minimum 0.15) \u00b7 fix: enlarge the pad or shrink the drill so the ring meets the minimum",
+   "items": [
+    {
+     "description": "U11",
+     "pos": {
+      "x": 135.03,
+      "y": 124.96
+     }
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "U11"
+   ],
+   "net": "",
+   "fix": "enlarge the pad or shrink the drill so the ring meets the minimum",
+   "pos": {
+    "x": 135.03,
+    "y": 124.96
+   },
+   "count": 16
+  },
+  {
+   "type": "dfm.annular-ring/recommended",
+   "severity": "warning",
+   "level": "medium",
+   "description": "8 \u00d7 pad 1 of J1: annular ring 0.150 mm is under the recommended 0.2 mm (minimum 0.15) \u00b7 fix: enlarge the pad or shrink the drill so the ring meets the minimum",
+   "items": [
+    {
+     "description": "J1",
+     "pos": {
+      "x": 35.025,
+      "y": 9.0
+     }
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "J1"
+   ],
+   "net": "",
+   "fix": "enlarge the pad or shrink the drill so the ring meets the minimum",
+   "pos": {
+    "x": 35.025,
+    "y": 9.0
+   },
+   "count": 8
+  },
+  {
+   "type": "dfm.annular-ring/recommended",
+   "severity": "warning",
+   "level": "medium",
+   "description": "42 \u00d7 pad 3 of Q7: annular ring 0.150 mm is under the recommended 0.2 mm (minimum 0.15) \u00b7 fix: enlarge the pad or shrink the drill so the ring meets the minimum",
+   "items": [
+    {
+     "description": "Q7",
+     "pos": {
+      "x": 31.05,
+      "y": 100.67
+     }
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "Q7"
+   ],
+   "net": "",
+   "fix": "enlarge the pad or shrink the drill so the ring meets the minimum",
+   "pos": {
+    "x": 31.05,
+    "y": 100.67
+   },
+   "count": 42
+  },
+  {
+   "type": "dfm.annular-ring/recommended",
+   "severity": "warning",
+   "level": "medium",
+   "description": "42 \u00d7 pad 3 of Q9: annular ring 0.150 mm is under the recommended 0.2 mm (minimum 0.15) \u00b7 fix: enlarge the pad or shrink the drill so the ring meets the minimum",
+   "items": [
+    {
+     "description": "Q9",
+     "pos": {
+      "x": 50.2,
+      "y": 99.33
+     }
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "Q9"
+   ],
+   "net": "",
+   "fix": "enlarge the pad or shrink the drill so the ring meets the minimum",
+   "pos": {
+    "x": 50.2,
+    "y": 99.33
+   },
+   "count": 42
+  },
+  {
+   "type": "dfm.annular-ring/recommended",
+   "severity": "warning",
+   "level": "medium",
+   "description": "42 \u00d7 pad 3 of Q4: annular ring 0.150 mm is under the recommended 0.2 mm (minimum 0.15) \u00b7 fix: enlarge the pad or shrink the drill so the ring meets the minimum",
+   "items": [
+    {
+     "description": "Q4",
+     "pos": {
+      "x": 39.33,
+      "y": 165.4
+     }
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "Q4"
+   ],
+   "net": "",
+   "fix": "enlarge the pad or shrink the drill so the ring meets the minimum",
+   "pos": {
+    "x": 39.33,
+    "y": 165.4
+   },
+   "count": 42
+  },
+  {
+   "type": "dfm.silk-width",
+   "severity": "warning",
+   "level": "low",
+   "description": "274 footprints draw silkscreen lines thinner than 0.15 mm (0.12 mm; KiCad's library default is 0.12 mm): they print thinner or break up \u00b7 fix: use silk lines at least the profile's width, else they thin out or vanish",
+   "items": [
+    {
+     "description": "C1, C10, C100, C101, C102, C103, C104, C105, C11, C12, C13, C14, C15, C16, C17, C18, C19, C2, C20, C21, C22, C23, C24, C25, C26, C27, C28, C29, C3, C30, C31, C32, C33, C34, C35, C36, C37, C38, C39, C4"
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "C1",
+    "C10",
+    "C100",
+    "C101",
+    "C102",
+    "C103",
+    "C104",
+    "C105",
+    "C11",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C17",
+    "C18",
+    "C19",
+    "C2",
+    "C20",
+    "C21",
+    "C22",
+    "C23",
+    "C24",
+    "C25",
+    "C26",
+    "C27",
+    "C28",
+    "C29",
+    "C3",
+    "C30",
+    "C31",
+    "C32",
+    "C33",
+    "C34",
+    "C35",
+    "C36",
+    "C37",
+    "C38",
+    "C39",
+    "C4"
+   ],
+   "net": "",
+   "fix": "use silk lines at least the profile's width, else they thin out or vanish",
+   "count": 274
+  },
+  {
+   "type": "dfm.fiducials",
+   "severity": "warning",
+   "level": "medium",
+   "description": "0 fiducials on the front side, which has SMD parts to assemble: the pick-and-place wants 2 \u00b7 fix: add two 1 mm fiducials (Fiducial:Fiducial_1mm_Mask2mm) in opposite corners of each assembled side",
+   "items": [],
+   "layer": "F.Cu",
+   "refs": [],
+   "net": "",
+   "fix": "add two 1 mm fiducials (Fiducial:Fiducial_1mm_Mask2mm) in opposite corners of each assembled side"
+  },
+  {
+   "type": "dfm.tooling-holes",
+   "severity": "warning",
+   "level": "low",
+   "description": "0 non-plated holes of >= 1 mm: 2 tooling or mounting holes make fixtures and hand assembly possible (the fab adds its own rails for SMT) \u00b7 fix: add two non-plated holes >= 1 mm (mounting holes count) for fixtures and hand assembly",
+   "items": [],
+   "layer": "",
+   "refs": [],
+   "net": "",
+   "fix": "add two non-plated holes >= 1 mm (mounting holes count) for fixtures and hand assembly"
+  },
+  {
+   "type": "dfm.silk-over-pad",
+   "severity": "warning",
+   "level": "medium",
+   "description": "42 \u00d7 Silkscreen clipped by solder mask (clearance 0.15 mm; actual 0.09\u20130.14 mm) (20 footprints) \u00b7 fix: move or shrink the legend; the fab clips silk on pads so the text becomes unreadable",
+   "items": [
+    {
+     "description": "Q1, Q10, Q11, Q12, Q13, Q2, Q3, Q4, Q6, Q7, Q8, Q9, TP1, TP2, TP3, TP4, TP5, TP6, U1, U11 F.Silkscreen"
+    }
+   ],
+   "layer": "F.Silkscreen",
+   "refs": [
+    "Q1",
+    "Q10",
+    "Q11",
+    "Q12",
+    "Q13",
+    "Q2",
+    "Q3",
+    "Q4",
+    "Q6",
+    "Q7",
+    "Q8",
+    "Q9",
+    "TP1",
+    "TP2",
+    "TP3",
+    "TP4",
+    "TP5",
+    "TP6",
+    "U1",
+    "U11"
+   ],
+   "net": "",
+   "fix": "move or shrink the legend; the fab clips silk on pads so the text becomes unreadable",
+   "count": 42,
+   "drc_type": "silk_over_copper"
+  },
+  {
+   "type": "dfm.silk-text",
+   "severity": "warning",
+   "level": "low",
+   "description": "3 \u00d7 Text thickness out of range (min thickness 0.15 mm; actual 0.12 mm) \u00b7 fix: use text at least the profile's height and stroke, else it prints as a smudge",
+   "items": [],
+   "layer": "F.Silkscreen",
+   "refs": [],
+   "net": "",
+   "fix": "use text at least the profile's height and stroke, else it prints as a smudge",
+   "count": 3,
+   "drc_type": "text_thickness"
+  },
+  {
+   "type": "dfm.silk-text",
+   "severity": "warning",
+   "level": "low",
+   "description": "3 \u00d7 Text height out of range (min height 1 mm; actual 0.8 mm) \u00b7 fix: use text at least the profile's height and stroke, else it prints as a smudge",
+   "items": [],
+   "layer": "F.Silkscreen",
+   "refs": [],
+   "net": "",
+   "fix": "use text at least the profile's height and stroke, else it prints as a smudge",
+   "count": 3,
+   "drc_type": "text_height"
+  },
+  {
+   "type": "dfm.silk-text",
+   "severity": "warning",
+   "level": "low",
+   "description": "62 \u00d7 Text thickness out of range (min thickness 0.15 mm; actual 0.12 mm) (62 footprints) \u00b7 fix: use text at least the profile's height and stroke, else it prints as a smudge",
+   "items": [
+    {
+     "description": "J1, J10, J11, J12, J13, J14, J15, J16, J17, J18, J19, J2, J20, J21, J3, J4, J5, J6, J7, J8, J9, K1, K2, PS1, PS2, PS3, Q1, Q10, Q11, Q12, Q13, Q14, Q15, Q16, Q17, Q18, Q19, Q2, Q20, Q21"
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "J1",
+    "J10",
+    "J11",
+    "J12",
+    "J13",
+    "J14",
+    "J15",
+    "J16",
+    "J17",
+    "J18",
+    "J19",
+    "J2",
+    "J20",
+    "J21",
+    "J3",
+    "J4",
+    "J5",
+    "J6",
+    "J7",
+    "J8",
+    "J9",
+    "K1",
+    "K2",
+    "PS1",
+    "PS2",
+    "PS3",
+    "Q1",
+    "Q10",
+    "Q11",
+    "Q12",
+    "Q13",
+    "Q14",
+    "Q15",
+    "Q16",
+    "Q17",
+    "Q18",
+    "Q19",
+    "Q2",
+    "Q20",
+    "Q21"
+   ],
+   "net": "",
+   "fix": "use text at least the profile's height and stroke, else it prints as a smudge",
+   "count": 62,
+   "drc_type": "text_thickness"
+  },
+  {
+   "type": "dfm.silk-text",
+   "severity": "warning",
+   "level": "low",
+   "description": "62 \u00d7 Text height out of range (min height 1 mm; actual 0.8 mm) (62 footprints) \u00b7 fix: use text at least the profile's height and stroke, else it prints as a smudge",
+   "items": [
+    {
+     "description": "J1, J10, J11, J12, J13, J14, J15, J16, J17, J18, J19, J2, J20, J21, J3, J4, J5, J6, J7, J8, J9, K1, K2, PS1, PS2, PS3, Q1, Q10, Q11, Q12, Q13, Q14, Q15, Q16, Q17, Q18, Q19, Q2, Q20, Q21"
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "J1",
+    "J10",
+    "J11",
+    "J12",
+    "J13",
+    "J14",
+    "J15",
+    "J16",
+    "J17",
+    "J18",
+    "J19",
+    "J2",
+    "J20",
+    "J21",
+    "J3",
+    "J4",
+    "J5",
+    "J6",
+    "J7",
+    "J8",
+    "J9",
+    "K1",
+    "K2",
+    "PS1",
+    "PS2",
+    "PS3",
+    "Q1",
+    "Q10",
+    "Q11",
+    "Q12",
+    "Q13",
+    "Q14",
+    "Q15",
+    "Q16",
+    "Q17",
+    "Q18",
+    "Q19",
+    "Q2",
+    "Q20",
+    "Q21"
+   ],
+   "net": "",
+   "fix": "use text at least the profile's height and stroke, else it prints as a smudge",
+   "count": 62,
+   "drc_type": "text_height"
+  }
+ ],
+ "unconnected_items": [],
+ "schematic_parity": [],
+ "summary": {
+  "high": 0,
+  "medium": 37,
+  "low": 6,
+  "waived": 0,
+  "findings": 43,
+  "ok": true
+ },
+ "profile_file": "profiles/jlcpcb-4l.toml",
+ "profile_source": {
+  "manufacturer": "JLCPCB",
+  "service": "Standard FR-4, multilayer",
+  "source": "https://jlcpcb.com/capabilities/pcb-capabilities",
+  "retrieved": "2026-10-14"
+ },
+ "board": {
+  "board_mm": [
+   258.0,
+   204.0
+  ],
+  "copper_layers": 4,
+  "footprints": 292,
+  "smd_footprints": 230,
+  "nets": 185,
+  "tracks": 2415,
+  "vias": 1562,
+  "zones": 151,
+  "track_length_mm_by_layer": {
+   "B.Cu": 1345,
+   "F.Cu": 2816,
+   "In2.Cu": 5514
+  }
+ },
+ "board_mm": [
+  258.0,
+  204.0
+ ],
+ "stackup_name": "JLC04161H-7628",
+ "fiducials": {},
+ "checks": [
+  "layers",
+  "outline",
+  "board-size",
+  "cutouts",
+  "thickness",
+  "stackup",
+  "finish",
+  "vias",
+  "via-in-pad",
+  "pads",
+  "silk-width",
+  "fiducials",
+  "tooling-holes",
+  "drc"
+ ],
+ "drc": {
+  "kicad_version": "10.0.9",
+  "violations": 371,
+  "rules": "(version 1)\n# JLCPCB Standard FR-4, multilayer: generated by npi.dfx.dfm from jlcpcb-4l.toml; the rule names are the finding ids\n(rule \"dfm.sentinel\" (constraint assertion \"A.Type == 'Nothing'\") (condition \"A.Type == 'Footprint'\"))\n(rule \"dfm.track-width\" (layer outer) (constraint track_width (min 0.09mm)))\n(rule \"dfm.track-width/inner\" (layer inner) (constraint track_width (min 0.09mm)))\n(rule \"dfm.clearance\" (layer outer) (constraint clearance (min 0.09mm)))\n(rule \"dfm.clearance/inner\" (layer inner) (constraint clearance (min 0.09mm)))\n(rule \"dfm.pad-clearance\" (condition \"A.Type == 'Pad' && B.Type == 'Pad' && A.Pad_Type == 'SMD' && B.Pad_Type == 'SMD'\") (constraint clearance (min 0.15mm)))\n(rule \"dfm.pad-to-track\" (condition \"(A.Type == 'Pad' && B.Type == 'Track') || (A.Type == 'Track' && B.Type == 'Pad')\") (constraint clearance (min 0.1mm)))\n(rule \"dfm.via-hole-to-track\" (condition \"A.Type == 'Via'\") (constraint hole_clearance (min 0.2mm)))\n(rule \"dfm.pth-hole-to-track\" (condition \"A.Type == 'Pad' && A.Pad_Type == 'Through-hole'\") (constraint hole_clearance (min 0.28mm)))\n(rule \"dfm.npth-to-copper\" (condition \"A.Type == 'Pad' && A.Pad_Type == 'NPTH, mechanical'\") (constraint hole_clearance (min 0.2mm)))\n(rule \"dfm.hole-to-hole\" (constraint hole_to_hole (min 0.2mm)))\n(rule \"dfm.hole-to-hole/pads\" (condition \"A.Type == 'Pad' && B.Type == 'Pad'\") (constraint hole_to_hole (min 0.45mm)))\n(rule \"dfm.copper-edge\" (constraint edge_clearance (min 0.2mm)))\n(rule \"dfm.silk-over-pad\" (condition \"A.Type == 'Pad' || B.Type == 'Pad'\") (constraint silk_clearance (min 0.15mm)))\n(rule \"dfm.silk-text\" (condition \"A.Layer == 'F.Silkscreen' || A.Layer == 'B.Silkscreen'\") (constraint text_height (min 1.0mm)) (constraint text_thickness (min 0.15mm)))\n(rule \"dfm.annular-ring/via\" (condition \"A.Type == 'Via'\") (constraint annular_width (min 0.05mm)))\n(rule \"dfm.annular-ring\" (condition \"A.Type == 'Pad'\") (constraint annular_width (min 0.15mm)))\n(rule \"dfm.hole-size\" (constraint hole_size (min 0.15mm) (max 6.3mm)))\n(rule \"dfm.via-diameter\" (constraint via_diameter (min 0.25mm)))\n"
+ }
+}

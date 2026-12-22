@@ -1,0 +1,310 @@
+# Part decisions for Solar inverter 48V 2kW that no catalogue knows (npi.parts.product_parts). Keys: value (as in the BOM) or
+# lcsc. Fields: lcsc, mpn, manufacturer, height_mm, model (STEP/WRL path), dnp = true, hand_solder = "why",
+# alternates = ["C...", ...], waive = ["rule-id", ...], note.
+#
+# "DO NOT SUBSTITUTE" marks the parts whose replacement by a cheaper look-alike breaks safety or kills the power
+# stage: docs/theory.md section 10 says why for each one.
+
+# ---------------------------------------------------------------- power semiconductors -------------------------
+[[part]]
+value = "IPT015N10N5"
+manufacturer = "Infineon"
+height_mm = 2.4
+note = "DO NOT SUBSTITUTE: 100 V 1.5 mOhm TOLL, avalanche-rated, 211 nC. Genuine Infineon only (the 'IPT015N10N5(TOKMAS/ES/HXY)' copies on LCSC are other dies with other Rds, Qg and SOA). 12 used: 8 in the PSFB, 4 in the battery switch."
+
+[[part]]
+value = "IMW65R039M1H"
+manufacturer = "Infineon"
+height_mm = 21
+hand_solder = "TO-247 bolted to the HV heatsink before soldering (alumina insulator + grease)"
+note = "DO NOT SUBSTITUTE: SiC 650 V 39 mOhm, HF leg at 40 kHz hard switching. A superjunction MOSFET here dies from body-diode reverse recovery. Driven +18 / -2.5 V."
+
+[[part]]
+value = "IPW60R018CFD7"
+manufacturer = "Infineon"
+height_mm = 21
+hand_solder = "TO-247 bolted to the HV heatsink before soldering (alumina insulator + grease)"
+note = "DO NOT SUBSTITUTE with a non-fast-diode (C7/P7) part: the LF leg's body diode carries the freewheel current at the 60 Hz zero crossings; CFD7 has the fast, rugged body diode."
+
+[[part]]
+value = "IDH10G65C6"
+manufacturer = "Infineon"
+height_mm = 19
+hand_solder = "TO-220 bolted to the HV heatsink before soldering (alumina insulator + grease)"
+note = "DO NOT SUBSTITUTE with silicon fast-recovery diodes: at 100 kHz ripple and 390 V the recovery loss and ringing overheat them. Any 650 V >= 10 A SiC Schottky with Vf <= 1.5 V at 10 A works (FFSP1065A, C3D10065A)."
+
+[[part]]
+value = "5.0SMDJ60A"
+note = "5 kW, 60 V standoff, 96.8 V clamp at 52 A: keeps load-dump spikes under the 100 V FET rating together with the 3.8 mF bulk. Do not use a 600 W SMBJ."
+
+# ---------------------------------------------------------------- isolation barrier parts ----------------------
+[[part]]
+value = "UCC21520DW"
+manufacturer = "Texas Instruments"
+note = "DO NOT SUBSTITUTE on the HV side (U9, U10): 5.7 kV rms reinforced isolated dual driver, 100 V/ns CMTI, 8 V UVLO. A non-isolated or 2.5 kV driver breaks the barrier. U6/U7 (PSFB) use the same part for its floating high side."
+
+[[part]]
+value = "AMC3330"
+mpn = "AMC3330DWER"
+manufacturer = "Texas Instruments"
+note = "DO NOT SUBSTITUTE: reinforced isolated amplifier with its own isolated DC/DC (no HV-side supply needed), +-1 V input, 8 mm creepage package."
+
+[[part]]
+value = "ACS758LCB-100B"
+mpn = "ACS758LCB-100B-PFF-T"
+manufacturer = "Allegro"
+height_mm = 8
+hand_solder = "CB through-hole package"
+note = "DO NOT SUBSTITUTE with the JSMSEMI copy (C6396158, 1.5 mOhm vs 0.1 mOhm conductor, unknown isolation). Run at 3.3 V: 13.2 mV/A ratiometric (verify sensitivity and offset at 3.3 V on the bench, the datasheet is at 5 V)."
+
+[[part]]
+value = "MGJ2D151802SC"
+manufacturer = "Murata Power Solutions"
+height_mm = 12.5
+hand_solder = "SIP-7 module"
+note = "DO NOT SUBSTITUTE for production: Murata MGJ2D151802SC (5.2 kV DC, partial-discharge characterised, low coupling capacitance). The LCSC stock line is an EVISUN pin-compatible part, acceptable for the bench prototype only."
+
+[[part]]
+value = "VOM1271T"
+manufacturer = "Vishay"
+note = "Photovoltaic MOSFET driver: two in series make the floating 13-14 V gate drive of the back-to-back battery switch. Output is ~13 uA at the 8.8 mA LED current: never add gate pull-downs below 10M on SW_G (docs/review.md 1.1)."
+
+# ---------------------------------------------------------------- capacitors -----------------------------------
+[[part]]
+value = "470uF/400V"
+mpn = "LGW2G471MELC40"
+manufacturer = "Nichicon"
+height_mm = 45
+hand_solder = "snap-in electrolytic"
+note = "DO NOT SUBSTITUTE with a general-purpose 85 C or lower-ripple part: 2.85 A at 120 Hz each, 105 C, 3000 h. Three carry 6.2 A at 120 Hz plus ~8 A at 40 kHz at 2 kW."
+
+[[part]]
+value = "470uF/100V"
+mpn = "100ZLH470MEFC18X25"
+manufacturer = "Rubycon"
+height_mm = 27
+hand_solder = "radial electrolytic"
+note = "DO NOT SUBSTITUTE with a standard-ESR part: low-impedance ZLH series; eight share ~22 A rms of PSFB input ripple at 2 kW."
+
+[[part]]
+value = "3.3uF X2"
+mpn = "B32924C3335M000"
+manufacturer = "TDK"
+height_mm = 25
+hand_solder = "film capacitor"
+note = "DO NOT SUBSTITUTE with a non-safety (non-X2) film capacitor: it is across the 120 V output. Polypropylene, 305 V AC."
+
+[[part]]
+value = "1uF/450V"
+mpn = "B32672P4105K000"
+manufacturer = "TDK"
+height_mm = 18
+hand_solder = "film capacitor"
+note = "Polypropylene snubber/decoupling for the SiC leg; keep it within 10 mm of Q14/Q15."
+
+[[part]]
+value = "100nF/630V"
+note = "1812 X7R 630 V at the H bridge: the high-frequency part of the HF-leg commutation loop."
+
+[[part]]
+value = "47pF/1kV"
+note = "Secondary RC snubber, bench-tune with the 220R 2W (start value; ~1.3 W at 48 V in)."
+
+# ---------------------------------------------------------------- relays, resistors, misc -----------------------
+[[part]]
+value = "SLA-12VDC-SL-A"
+manufacturer = "Ningbo Songle"
+height_mm = 27.6
+hand_solder = "30 A power relay"
+note = "30 A 250 V AC SPST-NO, 160 ohm 12 V coil, on the T90/L90 footprint (verify the pin pattern against the SLA drawing before ordering). Coil driven from 15.8 V with PWM economy (100 % for 100 ms, then ~38 %)."
+
+[[part]]
+value = "47R 5W"
+mpn = "AC05000004709JAC00"
+manufacturer = "Vishay"
+height_mm = 8
+hand_solder = "axial power resistor"
+note = "Precharge: 6.4 J per battery connection (3.8 mF to 58.4 V); a cement or wirewound part that takes a 10x 5 s overload. Do not use a metal-film 5 W part."
+
+[[part]]
+value = "NTC 10k"
+note = "Beta 3380 K NTC on the battery-side FET block (TH1)."
+
+[[part]]
+value = "CT"
+height_mm = 7
+hand_solder = "JST XH, cable to the FC-ULCT1013-1:100-35A current transformer on T1's secondary lead"
+
+[[part]]
+value = "NTC HV sink"
+height_mm = 7
+hand_solder = "JST XH, cable to a ring-lug 10k NTC on the (earthed) HV heatsink"
+
+[[part]]
+value = "NTC T1"
+height_mm = 7
+hand_solder = "JST XH, cable to a 10k NTC taped into T1's winding"
+
+[[part]]
+value = "FAN 12V"
+height_mm = 7
+hand_solder = "JST XH, 60 mm 12 V fan (PWM-limited to 12 V average)"
+
+[[part]]
+value = "SWD"
+height_mm = 8.5
+hand_solder = "pin header"
+
+[[part]]
+value = "UART"
+height_mm = 8.5
+hand_solder = "pin header"
+
+[[part]]
+value = "REMOTE"
+height_mm = 8.5
+hand_solder = "pin header"
+
+# ---------------------------------------------------------------- bolt pads: bare copper, no part ---------------
+[[part]]
+value = "BAT+"
+dnp = true
+note = "M5 bolt pad (5.3 mm hole; M6 is over JLCPCB's 6.3 mm drill limit): battery + through an external 150 A class-T fuse within 30 cm of the battery (mandatory)."
+
+[[part]]
+value = "BAT-"
+dnp = true
+note = "M5 bolt pad: battery -. Bond the battery negative to the chassis / PE (docs/safety.md)."
+
+[[part]]
+value = "Lr / T1 SW_A"
+dnp = true
+note = "M5 pad: Lr (0.1-0.2 uH, or a strap) from SW_A."
+
+[[part]]
+value = "Lr / T1 PRI_A"
+dnp = true
+note = "M5 pad: Lr to T1 primary start, clamp diodes D4/D5."
+
+[[part]]
+value = "T1 SW_B"
+dnp = true
+note = "M5 pad: T1 primary end."
+
+[[part]]
+value = "T1 SEC_A"
+dnp = true
+note = "M4 pad: T1 secondary (27 t), through the CT."
+
+[[part]]
+value = "T1 SEC_B"
+dnp = true
+
+[[part]]
+value = "Lo in"
+dnp = true
+note = "M4 pad: PSFB output inductor Lo (407 uH at 0 A, 58 t AWG14 on a 57 mm 60u MPP / Kool Mu toroid)."
+
+[[part]]
+value = "Lo out"
+dnp = true
+
+[[part]]
+value = "Lout in"
+dnp = true
+note = "M4 pad: output filter inductor Lout (367 uH at 0 A, 39 t 2x AWG15 on two stacked 57 mm 60u MPP toroids)."
+
+[[part]]
+value = "Lout out"
+dnp = true
+
+[[part]]
+value = "AC L"
+dnp = true
+note = "M5 pad: AC output line (ring lug, 12 AWG)."
+
+[[part]]
+value = "AC N"
+dnp = true
+
+[[part]]
+value = "PE"
+dnp = true
+
+[[part]]
+value = "M4 PE"
+dnp = true
+note = "HV-side corner mounting holes (H2, H4), plated, bonded to PE through the standoffs."
+
+[[part]]
+value = "M4"
+dnp = true
+note = "Battery-side corner mounting holes (H1, H3), plated, no net (the chassis bonds them; PE is not routed across the barrier)."
+
+# ---------------------------------------------------------------- net voltages (creepage step) -----------------
+[[net]]
+net = "HVP"
+voltage = 260
+note = "HV bus, 230 V nominal, 260 V worst (burst hysteresis + load dump)"
+
+[[net]]
+net = "HVN"
+voltage = 260
+note = "HV bus negative: floating; up to 260 V from the battery side / PE when the output neutral is bonded"
+
+[[net]]
+net = "SW_HF"
+voltage = 260
+
+[[net]]
+net = "SW_LF"
+voltage = 260
+
+[[net]]
+net = "LINE_F"
+voltage = 260
+
+[[net]]
+net = "LOUT_A"
+voltage = 260
+
+[[net]]
+net = "AC_L"
+voltage = 260
+
+[[net]]
+net = "AC_N"
+voltage = 260
+
+[[net]]
+net = "RECT_P"
+voltage = 260
+
+[[net]]
+net = "SEC_A"
+voltage = 400
+note = "T1 secondary: +-n x Vin = +-394 V at 58.4 V in, plus ringing"
+
+[[net]]
+net = "SEC_B"
+voltage = 400
+
+[[net]]
+net = "SNB"
+voltage = 400
+
+[[net]]
+net = "BAT+"
+voltage = 60
+
+[[net]]
+net = "SW_A"
+voltage = 60
+
+[[net]]
+net = "SW_B"
+voltage = 60
+
+[[net]]
+net = "PRI_A"
+voltage = 60

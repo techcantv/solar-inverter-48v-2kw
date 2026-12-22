@@ -1,0 +1,438 @@
+{
+ "source": "dft",
+ "profile": "",
+ "target": "hardware/solar_inverter_48v_2kw/solar_inverter_48v_2kw.kicad_pcb",
+ "date": "2026-12-21T21:33:42",
+ "violations": [
+  {
+   "type": "dft.no-testpoint",
+   "severity": "warning",
+   "level": "medium",
+   "description": "Rail VBAT_S has no test point, header pin, through-hole or wire pad to probe \u00b7 fix: add a TestPoint (Device:TestPoint, TP*) or a pin-header pin on this net",
+   "items": [
+    {
+     "description": "C11, R2, R3, U13 VBAT_S"
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "C11",
+    "R2",
+    "R3",
+    "U13"
+   ],
+   "net": "VBAT_S",
+   "fix": "add a TestPoint (Device:TestPoint, TP*) or a pin-header pin on this net"
+  },
+  {
+   "type": "dft.no-testpoint",
+   "severity": "warning",
+   "level": "medium",
+   "description": "Rail VBD1 has no test point, header pin, through-hole or wire pad to probe \u00b7 fix: add a TestPoint (Device:TestPoint, TP*) or a pin-header pin on this net",
+   "items": [
+    {
+     "description": "R51, R52 VBD1"
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "R51",
+    "R52"
+   ],
+   "net": "VBD1",
+   "fix": "add a TestPoint (Device:TestPoint, TP*) or a pin-header pin on this net"
+  },
+  {
+   "type": "dft.no-testpoint",
+   "severity": "warning",
+   "level": "medium",
+   "description": "Rail VBD2 has no test point, header pin, through-hole or wire pad to probe \u00b7 fix: add a TestPoint (Device:TestPoint, TP*) or a pin-header pin on this net",
+   "items": [
+    {
+     "description": "R52, R53 VBD2"
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "R52",
+    "R53"
+   ],
+   "net": "VBD2",
+   "fix": "add a TestPoint (Device:TestPoint, TP*) or a pin-header pin on this net"
+  },
+  {
+   "type": "dft.no-testpoint",
+   "severity": "warning",
+   "level": "medium",
+   "description": "Rail VBUS_N has no test point, header pin, through-hole or wire pad to probe \u00b7 fix: add a TestPoint (Device:TestPoint, TP*) or a pin-header pin on this net",
+   "items": [
+    {
+     "description": "C60, U13, U8 VBUS_N"
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "C60",
+    "U13",
+    "U8"
+   ],
+   "net": "VBUS_N",
+   "fix": "add a TestPoint (Device:TestPoint, TP*) or a pin-header pin on this net"
+  },
+  {
+   "type": "dft.no-testpoint",
+   "severity": "warning",
+   "level": "medium",
+   "description": "Rail VBUS_P has no test point, header pin, through-hole or wire pad to probe \u00b7 fix: add a TestPoint (Device:TestPoint, TP*) or a pin-header pin on this net",
+   "items": [
+    {
+     "description": "C60, U13, U8 VBUS_P"
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "C60",
+    "U13",
+    "U8"
+   ],
+   "net": "VBUS_P",
+   "fix": "add a TestPoint (Device:TestPoint, TP*) or a pin-header pin on this net"
+  },
+  {
+   "type": "dft.no-testpoint",
+   "severity": "warning",
+   "level": "medium",
+   "description": "Rail VB_S has no test point, header pin, through-hole or wire pad to probe \u00b7 fix: add a TestPoint (Device:TestPoint, TP*) or a pin-header pin on this net",
+   "items": [
+    {
+     "description": "C54, R53, R54, U8 VB_S"
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "C54",
+    "R53",
+    "R54",
+    "U8"
+   ],
+   "net": "VB_S",
+   "fix": "add a TestPoint (Device:TestPoint, TP*) or a pin-header pin on this net"
+  },
+  {
+   "type": "dft.no-testpoint",
+   "severity": "warning",
+   "level": "medium",
+   "description": "Rail VOUT_N has no test point, header pin, through-hole or wire pad to probe \u00b7 fix: add a TestPoint (Device:TestPoint, TP*) or a pin-header pin on this net",
+   "items": [
+    {
+     "description": "C86, U12, U13 VOUT_N"
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "C86",
+    "U12",
+    "U13"
+   ],
+   "net": "VOUT_N",
+   "fix": "add a TestPoint (Device:TestPoint, TP*) or a pin-header pin on this net"
+  },
+  {
+   "type": "dft.no-testpoint",
+   "severity": "warning",
+   "level": "medium",
+   "description": "Rail VOUT_P has no test point, header pin, through-hole or wire pad to probe \u00b7 fix: add a TestPoint (Device:TestPoint, TP*) or a pin-header pin on this net",
+   "items": [
+    {
+     "description": "C86, U12, U13 VOUT_P"
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "C86",
+    "U12",
+    "U13"
+   ],
+   "net": "VOUT_P",
+   "fix": "add a TestPoint (Device:TestPoint, TP*) or a pin-header pin on this net"
+  },
+  {
+   "type": "dft.no-testpoint",
+   "severity": "warning",
+   "level": "medium",
+   "description": "Rail VO_N has no test point, header pin, through-hole or wire pad to probe \u00b7 fix: add a TestPoint (Device:TestPoint, TP*) or a pin-header pin on this net",
+   "items": [
+    {
+     "description": "C80, R77, R78, U12 VO_N"
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "C80",
+    "R77",
+    "R78",
+    "U12"
+   ],
+   "net": "VO_N",
+   "fix": "add a TestPoint (Device:TestPoint, TP*) or a pin-header pin on this net"
+  },
+  {
+   "type": "dft.no-testpoint",
+   "severity": "warning",
+   "level": "medium",
+   "description": "Rail VO_N1 has no test point, header pin, through-hole or wire pad to probe \u00b7 fix: add a TestPoint (Device:TestPoint, TP*) or a pin-header pin on this net",
+   "items": [
+    {
+     "description": "R75, R76 VO_N1"
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "R75",
+    "R76"
+   ],
+   "net": "VO_N1",
+   "fix": "add a TestPoint (Device:TestPoint, TP*) or a pin-header pin on this net"
+  },
+  {
+   "type": "dft.no-testpoint",
+   "severity": "warning",
+   "level": "medium",
+   "description": "Rail VO_N2 has no test point, header pin, through-hole or wire pad to probe \u00b7 fix: add a TestPoint (Device:TestPoint, TP*) or a pin-header pin on this net",
+   "items": [
+    {
+     "description": "R76, R77 VO_N2"
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "R76",
+    "R77"
+   ],
+   "net": "VO_N2",
+   "fix": "add a TestPoint (Device:TestPoint, TP*) or a pin-header pin on this net"
+  },
+  {
+   "type": "dft.no-testpoint",
+   "severity": "warning",
+   "level": "medium",
+   "description": "Rail VO_P has no test point, header pin, through-hole or wire pad to probe \u00b7 fix: add a TestPoint (Device:TestPoint, TP*) or a pin-header pin on this net",
+   "items": [
+    {
+     "description": "C80, R73, R74, U12 VO_P"
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "C80",
+    "R73",
+    "R74",
+    "U12"
+   ],
+   "net": "VO_P",
+   "fix": "add a TestPoint (Device:TestPoint, TP*) or a pin-header pin on this net"
+  },
+  {
+   "type": "dft.no-testpoint",
+   "severity": "warning",
+   "level": "medium",
+   "description": "Rail VO_P1 has no test point, header pin, through-hole or wire pad to probe \u00b7 fix: add a TestPoint (Device:TestPoint, TP*) or a pin-header pin on this net",
+   "items": [
+    {
+     "description": "R71, R72 VO_P1"
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "R71",
+    "R72"
+   ],
+   "net": "VO_P1",
+   "fix": "add a TestPoint (Device:TestPoint, TP*) or a pin-header pin on this net"
+  },
+  {
+   "type": "dft.no-testpoint",
+   "severity": "warning",
+   "level": "medium",
+   "description": "Rail VO_P2 has no test point, header pin, through-hole or wire pad to probe \u00b7 fix: add a TestPoint (Device:TestPoint, TP*) or a pin-header pin on this net",
+   "items": [
+    {
+     "description": "R72, R73 VO_P2"
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "R72",
+    "R73"
+   ],
+   "net": "VO_P2",
+   "fix": "add a TestPoint (Device:TestPoint, TP*) or a pin-header pin on this net"
+  },
+  {
+   "type": "dft.no-testpoint",
+   "severity": "warning",
+   "level": "low",
+   "description": "Signal BOOT0 has no test point, header pin, through-hole or wire pad to probe \u00b7 fix: add a TestPoint (Device:TestPoint, TP*) or a pin-header pin on this net",
+   "items": [
+    {
+     "description": "R83, U13 BOOT0"
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "R83",
+    "U13"
+   ],
+   "net": "BOOT0",
+   "fix": "add a TestPoint (Device:TestPoint, TP*) or a pin-header pin on this net"
+  },
+  {
+   "type": "dft.no-testpoint",
+   "severity": "warning",
+   "level": "low",
+   "description": "Signal BOOTR_A has no test point, header pin, through-hole or wire pad to probe \u00b7 fix: add a TestPoint (Device:TestPoint, TP*) or a pin-header pin on this net",
+   "items": [
+    {
+     "description": "D6, R41 BOOTR_A"
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "D6",
+    "R41"
+   ],
+   "net": "BOOTR_A",
+   "fix": "add a TestPoint (Device:TestPoint, TP*) or a pin-header pin on this net"
+  },
+  {
+   "type": "dft.no-testpoint",
+   "severity": "warning",
+   "level": "low",
+   "description": "Signal BOOTR_B has no test point, header pin, through-hole or wire pad to probe \u00b7 fix: add a TestPoint (Device:TestPoint, TP*) or a pin-header pin on this net",
+   "items": [
+    {
+     "description": "D7, R43 BOOTR_B"
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "D7",
+    "R43"
+   ],
+   "net": "BOOTR_B",
+   "fix": "add a TestPoint (Device:TestPoint, TP*) or a pin-header pin on this net"
+  },
+  {
+   "type": "dft.no-testpoint",
+   "severity": "warning",
+   "level": "low",
+   "description": "Signal BOOT_A has no test point, header pin, through-hole or wire pad to probe \u00b7 fix: add a TestPoint (Device:TestPoint, TP*) or a pin-header pin on this net",
+   "items": [
+    {
+     "description": "C37, C39, D6, U6 BOOT_A"
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "C37",
+    "C39",
+    "D6",
+    "U6"
+   ],
+   "net": "BOOT_A",
+   "fix": "add a TestPoint (Device:TestPoint, TP*) or a pin-header pin on this net"
+  },
+  {
+   "type": "dft.no-testpoint",
+   "severity": "warning",
+   "level": "low",
+   "description": "Signal BOOT_B has no test point, header pin, through-hole or wire pad to probe \u00b7 fix: add a TestPoint (Device:TestPoint, TP*) or a pin-header pin on this net",
+   "items": [
+    {
+     "description": "C41, C43, D7, U7 BOOT_B"
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "C41",
+    "C43",
+    "D7",
+    "U7"
+   ],
+   "net": "BOOT_B",
+   "fix": "add a TestPoint (Device:TestPoint, TP*) or a pin-header pin on this net"
+  },
+  {
+   "type": "dft.no-testpoint",
+   "severity": "warning",
+   "level": "low",
+   "description": "Signal OSC_IN has no test point, header pin, through-hole or wire pad to probe \u00b7 fix: add a TestPoint (Device:TestPoint, TP*) or a pin-header pin on this net",
+   "items": [
+    {
+     "description": "C96, U13, Y1 OSC_IN"
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "C96",
+    "U13",
+    "Y1"
+   ],
+   "net": "OSC_IN",
+   "fix": "add a TestPoint (Device:TestPoint, TP*) or a pin-header pin on this net"
+  },
+  {
+   "type": "dft.no-testpoint",
+   "severity": "warning",
+   "level": "low",
+   "description": "Signal OSC_OUT has no test point, header pin, through-hole or wire pad to probe \u00b7 fix: add a TestPoint (Device:TestPoint, TP*) or a pin-header pin on this net",
+   "items": [
+    {
+     "description": "C97, U13, Y1 OSC_OUT"
+    }
+   ],
+   "layer": "",
+   "refs": [
+    "C97",
+    "U13",
+    "Y1"
+   ],
+   "net": "OSC_OUT",
+   "fix": "add a TestPoint (Device:TestPoint, TP*) or a pin-header pin on this net"
+  },
+  {
+   "type": "dft.no-current-break",
+   "severity": "warning",
+   "level": "low",
+   "description": "Nothing in series with +15V (0 R, jumper, fuse or shunt) to insert a current meter \u00b7 fix: add a 0 R or a fuse in series with the input, or a 2-pin jumper",
+   "items": [
+    {
+     "description": "+15V"
+    }
+   ],
+   "layer": "",
+   "refs": [],
+   "net": "+15V",
+   "fix": "add a 0 R or a fuse in series with the input, or a 2-pin jumper"
+  }
+ ],
+ "unconnected_items": [],
+ "schematic_parity": [],
+ "summary": {
+  "high": 0,
+  "medium": 14,
+  "low": 8,
+  "waived": 0,
+  "findings": 22,
+  "ok": true
+ },
+ "coverage": 0.3,
+ "rails": 20,
+ "rails_covered": 6,
+ "signals": 12,
+ "signals_covered": 5,
+ "testpoints": 315,
+ "mcu": [
+  "U13"
+ ]
+}

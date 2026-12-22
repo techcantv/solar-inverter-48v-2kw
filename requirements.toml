@@ -1,0 +1,122 @@
+# What Solar inverter 48V 2kW must do, numbered: the root of traceability (npi.req; `python3 -m npi.req requirements.toml`).
+# id: PREFIX-N (PWR, PROT, SAFE, ENV, MECH, COST, IF). verify: analysis | test | inspection | demo.
+# status: open | met | failed | waived; measured: filled in from bring-up results.
+# Priorities from the idea, in order: idle draw, sine quality, rating/surge, efficiency, protections, soft start.
+# docs/theory.md derives every number below; docs/test_plan.md says how each "test" one is measured.
+
+[[req]]
+id = "PWR-1"
+text = "Input 40 to 60 V DC from a 16S LiFePO4 battery (44 to 58.4 V operating, full power from 44 V)"
+verify = "test"
+
+[[req]]
+id = "PWR-2"
+text = "Idle (inverting, no load, 120 V out) draw at most 8 W at 51.2 V; budget 4.8 W"
+verify = "test"
+
+[[req]]
+id = "PWR-3"
+text = "Search mode draw at most 2 W at 51.2 V (budget 1.1 W); wakes within 2 s on a load of 15 W or more (threshold configurable 5 to 50 W)"
+verify = "test"
+
+[[req]]
+id = "PWR-4"
+text = "Output 120 V rms within 3 %, 60 Hz within 0.1 %, pure sine, THD below 3 % at 2000 W resistive load"
+verify = "test"
+
+[[req]]
+id = "PWR-5"
+text = "Continuous output 2000 W (16.7 A rms) at 40 C ambient, 44 to 58.4 V in"
+verify = "test"
+
+[[req]]
+id = "PWR-6"
+text = "Surge 4000 W (33.3 A rms, 47 A peak) for at least 5 s, e.g. a fridge compressor start"
+verify = "test"
+
+[[req]]
+id = "PWR-7"
+text = "Efficiency at least 93 % at 1000 W, 51.2 V in (estimate 96.0 % including a 20 % loss contingency)"
+verify = "test"
+
+[[req]]
+id = "PWR-8"
+text = "Battery current ripple at 120 Hz at most 10 % of the DC current at 2000 W"
+verify = "test"
+
+[[req]]
+id = "PROT-1"
+text = "Overload: 110 % for 60 s, 150 % for 10 s, 200 % for 5 s, then shutdown and automatic retry after 30 s (3 tries)"
+verify = "test"
+
+[[req]]
+id = "PROT-2"
+text = "Short circuit: inductor current limited cycle by cycle at 62 A peak; shutdown within 200 ms with the output below 30 V; no damage on a bolted short"
+verify = "test"
+
+[[req]]
+id = "PROT-3"
+text = "Over-temperature: power derated linearly from 100 % at 75 C to 0 % at 90 C heatsink, shutdown at 95 C, restart below 70 C; transformer shutdown at 110 C"
+verify = "test"
+
+[[req]]
+id = "PROT-4"
+text = "Low-voltage cutoff configurable 40 to 50 V (default 44.0 V after 10 s, immediately at 40.0 V); reconnect configurable 46 to 54 V (default 50.0 V, 30 s stable)"
+verify = "test"
+
+[[req]]
+id = "PROT-5"
+text = "Battery overvoltage shutdown above 60.0 V, restart below 58.0 V"
+verify = "test"
+
+[[req]]
+id = "PROT-6"
+text = "Reverse battery polarity at up to 60 V for any time: no current drawn, no damage"
+verify = "test"
+
+[[req]]
+id = "PROT-7"
+text = "DC ripple limit: derate when the 120 Hz battery-current ripple exceeds 25 % of DC or the HV bus ripple exceeds 50 V peak-to-peak for 10 s"
+verify = "test"
+
+[[req]]
+id = "PROT-8"
+text = "Soft start: battery connection inrush at most 2 A peak (precharge); output ramps 0 to 120 V over 500 ms from a zero crossing, relays closed at 0 V"
+verify = "test"
+
+[[req]]
+id = "SAFE-1"
+text = "Battery side to AC side: 6.4 mm creepage and clearance on the board, isolators rated at least 5 kV; withstands 3000 V AC for 60 s (hipot)"
+verify = "test"
+
+[[req]]
+id = "SAFE-2"
+text = "HV bus below 60 V within 10 s of a commanded shutdown (firmware discharge) and within 7 min unpowered (bleeder)"
+verify = "test"
+
+[[req]]
+id = "SAFE-3"
+text = "HV side conformal-coated; two-pole output disconnect (line and neutral relays); chassis and PE bonded through the two HV-side M4 corner holes (H2, H4) and the PE stud"
+verify = "inspection"
+
+[[req]]
+id = "ENV-1"
+text = "Junction temperatures at most 125 C at 2000 W continuous, 40 C ambient, fan running; at most 150 C at the 5 s surge"
+verify = "analysis"
+
+[[req]]
+id = "MECH-1"
+text = "One 258 x 204 mm 4-layer board (2 oz outer copper) with the magnetics, two heatsinks and a 60 mm fan bolted to it; M4 corner holes"
+verify = "inspection"
+
+[[req]]
+id = "IF-1"
+text = "UART (3.3 V, 115200 8N1) to read status and set the cutoff, reconnect, search-mode and overload thresholds, stored in flash; remote on/off contact input"
+verify = "demo"
+
+[[req]]
+id = "COST-1"
+text = "One-off cost of the board, magnetics, heatsinks and fan below 450 USD"
+verify = "analysis"
+status = "failed"
+measured = "~496 USD estimate (docs/theory.md section 11): over by ~46 USD; the SiC parts, the ACS758s and the 2 oz board are the big lines"

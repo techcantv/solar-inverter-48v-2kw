@@ -1,0 +1,5 @@
+Comment,Designator,Footprint,LCSC Part #,MPN
+CT/NTC HV sink/NTC T1/FAN 12V,"J6,J19,J20,J21",JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,C158012,
+SWD,J16,PinHeader_1x05_P2.54mm_Vertical,C492404,
+UART,J17,PinHeader_1x03_P2.54mm_Vertical,C2937625,
+REMOTE,J18,PinHeader_1x02_P2.54mm_Vertical,C492401,

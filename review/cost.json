@@ -1,0 +1,3151 @@
+{
+ "pcb": "hardware/solar_inverter_48v_2kw/solar_inverter_48v_2kw.kicad_pcb",
+ "sch": "hardware/solar_inverter_48v_2kw/solar_inverter_48v_2kw.kicad_sch",
+ "bom": "hardware/solar_inverter_48v_2kw/bom.csv",
+ "fab": "jlcpcb",
+ "profile": {
+  "pcb": "2026-10-14",
+  "assembly": "2026-09-09",
+  "pcb_source": "https://cart.jlcpcb.com/quote",
+  "assembly_source": "https://jlcpcb.com/help/article/pcb-assembly-price"
+ },
+ "board": {
+  "mm": [
+   258.0,
+   204.0
+  ],
+  "layers": 4,
+  "finish": "hasl",
+  "footprints": 292,
+  "placed": 268,
+  "sides": [
+   "top"
+  ],
+  "smt_joints": 1166,
+  "tht_joints": 161
+ },
+ "quantities": [
+  1,
+  10,
+  100
+ ],
+ "per_qty": {
+  "1": {
+   "pcb": {
+    "layers": 4,
+    "model_layers": 4,
+    "area_dm2": 5.263,
+    "boards": 5,
+    "board": 32.45,
+    "engineering": 25.0,
+    "testing": 0.0,
+    "film": 0.0,
+    "model": "low-volume rate x 5.26 dm\u00b2 x 5 + fees",
+    "finish": 0,
+    "extras": {},
+    "total": 57.45,
+    "unit": 11.49
+   },
+   "assembly": {
+    "mode": "economic",
+    "sides": [
+     "top"
+    ],
+    "boards": 1,
+    "setup": 8.18,
+    "stencil": 1.53,
+    "smt_joints": 1166,
+    "smt": 1.87,
+    "tht_joints": 161,
+    "tht": 6.22,
+    "unique_parts": 68,
+    "extended_parts": 36,
+    "feeder": 110.52,
+    "xray_parts": 0,
+    "xray": 0.0,
+    "packing": 0.0,
+    "handling": 0.0,
+    "total": 128.32,
+    "unit": 128.32
+   },
+   "parts": {
+    "total": 185.85,
+    "unit": 185.85,
+    "lines": [
+     {
+      "lcsc": "C14663",
+      "value": "100nF",
+      "refs": [
+       "C1",
+       "C11",
+       "C36",
+       "C40",
+       "C55",
+       "C58",
+       "C63",
+       "C66",
+       "C76",
+       "C81",
+       "C84",
+       "C87",
+       "C88",
+       "C89",
+       "C90",
+       "C92",
+       "C94",
+       "C95",
+       "C98",
+       "C99",
+       "C100"
+      ],
+      "per_board": 21,
+      "unit": 0.0044,
+      "total": 0.09,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C1604",
+      "value": "2.2nF",
+      "refs": [
+       "C2",
+       "C14",
+       "C21",
+       "C54",
+       "C60",
+       "C86"
+      ],
+      "per_board": 6,
+      "unit": 0.0043,
+      "total": 0.03,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C1582113",
+      "value": "470uF/100V",
+      "refs": [
+       "C3",
+       "C4",
+       "C5",
+       "C6",
+       "C7",
+       "C8",
+       "C9",
+       "C10"
+      ],
+      "per_board": 8,
+      "unit": 1.1672,
+      "total": 9.34,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C153036",
+      "value": "2.2uF/100V",
+      "refs": [
+       "C12",
+       "C19",
+       "C26",
+       "C27",
+       "C28",
+       "C29",
+       "C30",
+       "C31",
+       "C32",
+       "C33",
+       "C34",
+       "C35",
+       "C102",
+       "C103"
+      ],
+      "per_board": 14,
+      "unit": 0.0814,
+      "total": 1.14,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C28233",
+      "value": "100nF/100V",
+      "refs": [
+       "C13",
+       "C20"
+      ],
+      "per_board": 2,
+      "unit": 0.0122,
+      "total": 0.02,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C1613",
+      "value": "3.3nF",
+      "refs": [
+       "C15",
+       "C22"
+      ],
+      "per_board": 2,
+      "unit": 0.0071,
+      "total": 0.01,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C14858",
+      "value": "100pF",
+      "refs": [
+       "C16",
+       "C23",
+       "C45",
+       "C77",
+       "C80"
+      ],
+      "per_board": 5,
+      "unit": 0.0054,
+      "total": 0.03,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C45783",
+      "value": "22uF",
+      "refs": [
+       "C17",
+       "C18",
+       "C24",
+       "C25"
+      ],
+      "per_board": 4,
+      "unit": 0.0737,
+      "total": 0.29,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C28323",
+      "value": "1uF",
+      "refs": [
+       "C37",
+       "C38",
+       "C41",
+       "C42",
+       "C56",
+       "C57",
+       "C59",
+       "C64",
+       "C65",
+       "C67",
+       "C68",
+       "C82",
+       "C83",
+       "C85",
+       "C91",
+       "C93"
+      ],
+      "per_board": 16,
+      "unit": 0.0232,
+      "total": 0.37,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C15850",
+      "value": "10uF",
+      "refs": [
+       "C39",
+       "C43",
+       "C44",
+       "C69",
+       "C70",
+       "C71",
+       "C72",
+       "C73",
+       "C74",
+       "C75",
+       "C101"
+      ],
+      "per_board": 11,
+      "unit": 0.022,
+      "total": 0.24,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C60331",
+      "value": "47pF/1kV",
+      "refs": [
+       "C46"
+      ],
+      "per_board": 1,
+      "unit": 0.0183,
+      "total": 0.02,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C3722071",
+      "value": "470uF/400V",
+      "refs": [
+       "C47",
+       "C48",
+       "C49"
+      ],
+      "per_board": 3,
+      "unit": 5.4452,
+      "total": 16.34,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C361367",
+      "value": "1uF/450V",
+      "refs": [
+       "C50",
+       "C51"
+      ],
+      "per_board": 2,
+      "unit": 0.4754,
+      "total": 0.95,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C23743",
+      "value": "100nF/630V",
+      "refs": [
+       "C52",
+       "C53",
+       "C61",
+       "C62",
+       "C104",
+       "C105"
+      ],
+      "per_board": 6,
+      "unit": 0.2398,
+      "total": 1.44,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C125450",
+      "value": "3.3uF X2",
+      "refs": [
+       "C78",
+       "C79"
+      ],
+      "per_board": 2,
+      "unit": 0.9735,
+      "total": 1.95,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C1658",
+      "value": "30pF",
+      "refs": [
+       "C96",
+       "C97"
+      ],
+      "per_board": 2,
+      "unit": 0.0047,
+      "total": 0.01,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C2990376",
+      "value": "5.0SMDJ60A",
+      "refs": [
+       "D1",
+       "D2"
+      ],
+      "per_board": 2,
+      "unit": 0.3767,
+      "total": 0.75,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C2932746",
+      "value": "BZT52C15",
+      "refs": [
+       "D3"
+      ],
+      "per_board": 1,
+      "unit": 0.0153,
+      "total": 0.02,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C65010",
+      "value": "SS510",
+      "refs": [
+       "D4",
+       "D5"
+      ],
+      "per_board": 2,
+      "unit": 0.0492,
+      "total": 0.1,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C445494",
+      "value": "ES1D",
+      "refs": [
+       "D6",
+       "D7"
+      ],
+      "per_board": 2,
+      "unit": 0.0148,
+      "total": 0.03,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C47546",
+      "value": "BAT54S",
+      "refs": [
+       "D8",
+       "D9"
+      ],
+      "per_board": 2,
+      "unit": 0.0181,
+      "total": 0.04,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C535873",
+      "value": "IDH10G65C6",
+      "refs": [
+       "D10",
+       "D11",
+       "D12",
+       "D13"
+      ],
+      "per_board": 4,
+      "unit": 3.6041,
+      "total": 14.42,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C95872",
+      "value": "M7",
+      "refs": [
+       "D14",
+       "D17"
+      ],
+      "per_board": 2,
+      "unit": 0.01,
+      "total": 0.02,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C12624",
+      "value": "green",
+      "refs": [
+       "D15"
+      ],
+      "per_board": 1,
+      "unit": 0.0118,
+      "total": 0.01,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C2286",
+      "value": "red",
+      "refs": [
+       "D16"
+      ],
+      "per_board": 1,
+      "unit": 0.0076,
+      "total": 0.01,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C158012",
+      "value": "CT",
+      "refs": [
+       "J6"
+      ],
+      "per_board": 1,
+      "unit": 0.0371,
+      "total": 0.04,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C492404",
+      "value": "SWD",
+      "refs": [
+       "J16"
+      ],
+      "per_board": 1,
+      "unit": 0.0305,
+      "total": 0.03,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C2937625",
+      "value": "UART",
+      "refs": [
+       "J17"
+      ],
+      "per_board": 1,
+      "unit": 0.0189,
+      "total": 0.02,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C492401",
+      "value": "REMOTE",
+      "refs": [
+       "J18"
+      ],
+      "per_board": 1,
+      "unit": 0.0168,
+      "total": 0.02,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C158012",
+      "value": "NTC HV sink",
+      "refs": [
+       "J19"
+      ],
+      "per_board": 1,
+      "unit": 0.0371,
+      "total": 0.04,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C158012",
+      "value": "NTC T1",
+      "refs": [
+       "J20"
+      ],
+      "per_board": 1,
+      "unit": 0.0371,
+      "total": 0.04,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C158012",
+      "value": "FAN 12V",
+      "refs": [
+       "J21"
+      ],
+      "per_board": 1,
+      "unit": 0.0371,
+      "total": 0.04,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C55194",
+      "value": "SLA-12VDC-SL-A",
+      "refs": [
+       "K1",
+       "K2"
+      ],
+      "per_board": 2,
+      "unit": 1.0891,
+      "total": 2.18,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C83468",
+      "value": "100uH",
+      "refs": [
+       "L1"
+      ],
+      "per_board": 1,
+      "unit": 0.126,
+      "total": 0.13,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C36414",
+      "value": "47uH",
+      "refs": [
+       "L2"
+      ],
+      "per_board": 1,
+      "unit": 0.0795,
+      "total": 0.08,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C7598614",
+      "value": "MGJ2D151802SC",
+      "refs": [
+       "PS1",
+       "PS2",
+       "PS3"
+      ],
+      "per_board": 3,
+      "unit": 2.87,
+      "total": 8.61,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C108964",
+      "value": "IPT015N10N5",
+      "refs": [
+       "Q1",
+       "Q2",
+       "Q3",
+       "Q4",
+       "Q6",
+       "Q7",
+       "Q8",
+       "Q9",
+       "Q10",
+       "Q11",
+       "Q12",
+       "Q13"
+      ],
+      "per_board": 12,
+      "unit": 1.623,
+      "total": 19.48,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C20917",
+      "value": "AO3400A",
+      "refs": [
+       "Q5",
+       "Q19",
+       "Q20",
+       "Q21"
+      ],
+      "per_board": 4,
+      "unit": 0.0779,
+      "total": 0.31,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C3278949",
+      "value": "IMW65R039M1H",
+      "refs": [
+       "Q14",
+       "Q15"
+      ],
+      "per_board": 2,
+      "unit": 14.1755,
+      "total": 28.35,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C537443",
+      "value": "IPW60R018CFD7",
+      "refs": [
+       "Q16",
+       "Q17"
+      ],
+      "per_board": 2,
+      "unit": 9.1112,
+      "total": 18.22,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C15127",
+      "value": "AO3401A",
+      "refs": [
+       "Q18",
+       "Q22"
+      ],
+      "per_board": 2,
+      "unit": 0.0788,
+      "total": 0.16,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C21190",
+      "value": "1k",
+      "refs": [
+       "R1",
+       "R84",
+       "R86",
+       "R87"
+      ],
+      "per_board": 4,
+      "unit": 0.0015,
+      "total": 0.01,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C25811",
+      "value": "200k",
+      "refs": [
+       "R2",
+       "R17"
+      ],
+      "per_board": 2,
+      "unit": 0.0015,
+      "total": 0.0,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C25804",
+      "value": "10k",
+      "refs": [
+       "R3",
+       "R25",
+       "R27",
+       "R29",
+       "R31",
+       "R33",
+       "R35",
+       "R37",
+       "R39",
+       "R44",
+       "R56",
+       "R58",
+       "R60",
+       "R62",
+       "R64",
+       "R67",
+       "R68",
+       "R74",
+       "R78",
+       "R80",
+       "R83",
+       "R85",
+       "R88",
+       "R89",
+       "R90"
+      ],
+      "per_board": 25,
+      "unit": 0.0017,
+      "total": 0.04,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C23164",
+      "value": "4.7R",
+      "refs": [
+       "R4",
+       "R5",
+       "R6",
+       "R7",
+       "R24",
+       "R26",
+       "R28",
+       "R30",
+       "R32",
+       "R34",
+       "R36",
+       "R38",
+       "R57",
+       "R59",
+       "R61",
+       "R63"
+      ],
+      "per_board": 16,
+      "unit": 0.0035,
+      "total": 0.06,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C1364887",
+      "value": "47R 5W",
+      "refs": [
+       "R8"
+      ],
+      "per_board": 1,
+      "unit": 0.9914,
+      "total": 0.99,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C26030",
+      "value": "1.5k",
+      "refs": [
+       "R9"
+      ],
+      "per_board": 1,
+      "unit": 0.0046,
+      "total": 0.0,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C25803",
+      "value": "100k",
+      "refs": [
+       "R10",
+       "R15",
+       "R21",
+       "R23",
+       "R69",
+       "R82",
+       "R92",
+       "R93"
+      ],
+      "per_board": 8,
+      "unit": 0.002,
+      "total": 0.02,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C7250",
+      "value": "10M",
+      "refs": [
+       "R11"
+      ],
+      "per_board": 1,
+      "unit": 0.0022,
+      "total": 0.0,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C17927",
+      "value": "1M",
+      "refs": [
+       "R12",
+       "R18",
+       "R51",
+       "R52",
+       "R53",
+       "R71",
+       "R72",
+       "R73",
+       "R75",
+       "R76",
+       "R77"
+      ],
+      "per_board": 11,
+      "unit": 0.0039,
+      "total": 0.04,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C23196",
+      "value": "51k",
+      "refs": [
+       "R13",
+       "R19"
+      ],
+      "per_board": 2,
+      "unit": 0.0015,
+      "total": 0.0,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C25808",
+      "value": "120k",
+      "refs": [
+       "R14"
+      ],
+      "per_board": 1,
+      "unit": 0.0015,
+      "total": 0.0,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C25981",
+      "value": "8.2k",
+      "refs": [
+       "R16"
+      ],
+      "per_board": 1,
+      "unit": 0.002,
+      "total": 0.0,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C22967",
+      "value": "27k",
+      "refs": [
+       "R20"
+      ],
+      "per_board": 1,
+      "unit": 0.0018,
+      "total": 0.0,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C23206",
+      "value": "56k",
+      "refs": [
+       "R22"
+      ],
+      "per_board": 1,
+      "unit": 0.0016,
+      "total": 0.0,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C4190",
+      "value": "2.2k",
+      "refs": [
+       "R40",
+       "R42",
+       "R65",
+       "R66"
+      ],
+      "per_board": 4,
+      "unit": 0.0015,
+      "total": 0.01,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C22859",
+      "value": "10R",
+      "refs": [
+       "R41",
+       "R43"
+      ],
+      "per_board": 2,
+      "unit": 0.0013,
+      "total": 0.0,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C17903",
+      "value": "10R 1206",
+      "refs": [
+       "R45"
+      ],
+      "per_board": 1,
+      "unit": 0.0048,
+      "total": 0.0,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C22775",
+      "value": "100R",
+      "refs": [
+       "R46",
+       "R70",
+       "R81",
+       "R91"
+      ],
+      "per_board": 4,
+      "unit": 0.0016,
+      "total": 0.01,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C965941",
+      "value": "220R 2W",
+      "refs": [
+       "R47"
+      ],
+      "per_board": 1,
+      "unit": 0.1217,
+      "total": 0.12,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C17986",
+      "value": "75k",
+      "refs": [
+       "R48",
+       "R49",
+       "R50"
+      ],
+      "per_board": 3,
+      "unit": 0.0048,
+      "total": 0.01,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C23260",
+      "value": "9.1k",
+      "refs": [
+       "R54"
+      ],
+      "per_board": 1,
+      "unit": 0.0023,
+      "total": 0.0,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C21189",
+      "value": "0R",
+      "refs": [
+       "R55",
+       "R79",
+       "R94",
+       "R95"
+      ],
+      "per_board": 4,
+      "unit": 0.002,
+      "total": 0.01,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C13564",
+      "value": "NTC 10k",
+      "refs": [
+       "TH1"
+      ],
+      "per_board": 1,
+      "unit": 0.0364,
+      "total": 0.04,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C82405",
+      "value": "ACS758LCB-100B",
+      "refs": [
+       "U1",
+       "U11"
+      ],
+      "per_board": 2,
+      "unit": 7.9847,
+      "total": 15.97,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C146286",
+      "value": "VOM1271T",
+      "refs": [
+       "U2",
+       "U3"
+      ],
+      "per_board": 2,
+      "unit": 1.6328,
+      "total": 3.27,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C477928",
+      "value": "LM5164",
+      "refs": [
+       "U4",
+       "U5"
+      ],
+      "per_board": 2,
+      "unit": 5.9515,
+      "total": 11.9,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C601651",
+      "value": "UCC21520DW",
+      "refs": [
+       "U6",
+       "U7",
+       "U9",
+       "U10"
+      ],
+      "per_board": 4,
+      "unit": 0.9914,
+      "total": 3.97,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C2999368",
+      "value": "AMC3330",
+      "refs": [
+       "U8",
+       "U12"
+      ],
+      "per_board": 2,
+      "unit": 5.3899,
+      "total": 10.78,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C521608",
+      "value": "STM32G474RET6",
+      "refs": [
+       "U13"
+      ],
+      "per_board": 1,
+      "unit": 12.9253,
+      "total": 12.93,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C115962",
+      "value": "8MHz",
+      "refs": [
+       "Y1"
+      ],
+      "per_board": 1,
+      "unit": 0.2457,
+      "total": 0.25,
+      "library": "basic"
+     }
+    ]
+   },
+   "total": 371.62,
+   "unit": 371.62
+  },
+  "10": {
+   "pcb": {
+    "layers": 4,
+    "model_layers": 4,
+    "area_dm2": 5.263,
+    "boards": 10,
+    "board": 64.9,
+    "engineering": 25.0,
+    "testing": 0.0,
+    "film": 0.0,
+    "model": "low-volume rate x 5.26 dm\u00b2 x 10 + fees",
+    "finish": 0,
+    "extras": {},
+    "total": 89.9,
+    "unit": 8.99
+   },
+   "assembly": {
+    "mode": "economic",
+    "sides": [
+     "top"
+    ],
+    "boards": 10,
+    "setup": 8.18,
+    "stencil": 1.53,
+    "smt_joints": 11660,
+    "smt": 18.66,
+    "tht_joints": 1610,
+    "tht": 29.98,
+    "unique_parts": 68,
+    "extended_parts": 36,
+    "feeder": 110.52,
+    "xray_parts": 0,
+    "xray": 0.0,
+    "packing": 0.0,
+    "handling": 0.0,
+    "total": 168.87,
+    "unit": 16.887
+   },
+   "parts": {
+    "total": 1587.64,
+    "unit": 158.764,
+    "lines": [
+     {
+      "lcsc": "C14663",
+      "value": "100nF",
+      "refs": [
+       "C1",
+       "C11",
+       "C36",
+       "C40",
+       "C55",
+       "C58",
+       "C63",
+       "C66",
+       "C76",
+       "C81",
+       "C84",
+       "C87",
+       "C88",
+       "C89",
+       "C90",
+       "C92",
+       "C94",
+       "C95",
+       "C98",
+       "C99",
+       "C100"
+      ],
+      "per_board": 21,
+      "unit": 0.0044,
+      "total": 0.92,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C1604",
+      "value": "2.2nF",
+      "refs": [
+       "C2",
+       "C14",
+       "C21",
+       "C54",
+       "C60",
+       "C86"
+      ],
+      "per_board": 6,
+      "unit": 0.0043,
+      "total": 0.26,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C1582113",
+      "value": "470uF/100V",
+      "refs": [
+       "C3",
+       "C4",
+       "C5",
+       "C6",
+       "C7",
+       "C8",
+       "C9",
+       "C10"
+      ],
+      "per_board": 8,
+      "unit": 0.8351,
+      "total": 66.81,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C153036",
+      "value": "2.2uF/100V",
+      "refs": [
+       "C12",
+       "C19",
+       "C26",
+       "C27",
+       "C28",
+       "C29",
+       "C30",
+       "C31",
+       "C32",
+       "C33",
+       "C34",
+       "C35",
+       "C102",
+       "C103"
+      ],
+      "per_board": 14,
+      "unit": 0.0654,
+      "total": 9.16,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C28233",
+      "value": "100nF/100V",
+      "refs": [
+       "C13",
+       "C20"
+      ],
+      "per_board": 2,
+      "unit": 0.0122,
+      "total": 0.24,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C1613",
+      "value": "3.3nF",
+      "refs": [
+       "C15",
+       "C22"
+      ],
+      "per_board": 2,
+      "unit": 0.0071,
+      "total": 0.14,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C14858",
+      "value": "100pF",
+      "refs": [
+       "C16",
+       "C23",
+       "C45",
+       "C77",
+       "C80"
+      ],
+      "per_board": 5,
+      "unit": 0.0054,
+      "total": 0.27,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C45783",
+      "value": "22uF",
+      "refs": [
+       "C17",
+       "C18",
+       "C24",
+       "C25"
+      ],
+      "per_board": 4,
+      "unit": 0.0737,
+      "total": 2.95,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C28323",
+      "value": "1uF",
+      "refs": [
+       "C37",
+       "C38",
+       "C41",
+       "C42",
+       "C56",
+       "C57",
+       "C59",
+       "C64",
+       "C65",
+       "C67",
+       "C68",
+       "C82",
+       "C83",
+       "C85",
+       "C91",
+       "C93"
+      ],
+      "per_board": 16,
+      "unit": 0.0186,
+      "total": 2.98,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C15850",
+      "value": "10uF",
+      "refs": [
+       "C39",
+       "C43",
+       "C44",
+       "C69",
+       "C70",
+       "C71",
+       "C72",
+       "C73",
+       "C74",
+       "C75",
+       "C101"
+      ],
+      "per_board": 11,
+      "unit": 0.022,
+      "total": 2.42,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C60331",
+      "value": "47pF/1kV",
+      "refs": [
+       "C46"
+      ],
+      "per_board": 1,
+      "unit": 0.0183,
+      "total": 0.18,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C3722071",
+      "value": "470uF/400V",
+      "refs": [
+       "C47",
+       "C48",
+       "C49"
+      ],
+      "per_board": 3,
+      "unit": 4.6834,
+      "total": 140.5,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C361367",
+      "value": "1uF/450V",
+      "refs": [
+       "C50",
+       "C51"
+      ],
+      "per_board": 2,
+      "unit": 0.3842,
+      "total": 7.68,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C23743",
+      "value": "100nF/630V",
+      "refs": [
+       "C52",
+       "C53",
+       "C61",
+       "C62",
+       "C104",
+       "C105"
+      ],
+      "per_board": 6,
+      "unit": 0.1947,
+      "total": 11.68,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C125450",
+      "value": "3.3uF X2",
+      "refs": [
+       "C78",
+       "C79"
+      ],
+      "per_board": 2,
+      "unit": 0.7749,
+      "total": 15.5,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C1658",
+      "value": "30pF",
+      "refs": [
+       "C96",
+       "C97"
+      ],
+      "per_board": 2,
+      "unit": 0.0047,
+      "total": 0.09,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C2990376",
+      "value": "5.0SMDJ60A",
+      "refs": [
+       "D1",
+       "D2"
+      ],
+      "per_board": 2,
+      "unit": 0.3767,
+      "total": 7.53,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C2932746",
+      "value": "BZT52C15",
+      "refs": [
+       "D3"
+      ],
+      "per_board": 1,
+      "unit": 0.0153,
+      "total": 0.15,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C65010",
+      "value": "SS510",
+      "refs": [
+       "D4",
+       "D5"
+      ],
+      "per_board": 2,
+      "unit": 0.0492,
+      "total": 0.98,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C445494",
+      "value": "ES1D",
+      "refs": [
+       "D6",
+       "D7"
+      ],
+      "per_board": 2,
+      "unit": 0.0148,
+      "total": 0.3,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C47546",
+      "value": "BAT54S",
+      "refs": [
+       "D8",
+       "D9"
+      ],
+      "per_board": 2,
+      "unit": 0.0181,
+      "total": 0.36,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C535873",
+      "value": "IDH10G65C6",
+      "refs": [
+       "D10",
+       "D11",
+       "D12",
+       "D13"
+      ],
+      "per_board": 4,
+      "unit": 3.1239,
+      "total": 124.96,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C95872",
+      "value": "M7",
+      "refs": [
+       "D14",
+       "D17"
+      ],
+      "per_board": 2,
+      "unit": 0.01,
+      "total": 0.2,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C12624",
+      "value": "green",
+      "refs": [
+       "D15"
+      ],
+      "per_board": 1,
+      "unit": 0.0118,
+      "total": 0.12,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C2286",
+      "value": "red",
+      "refs": [
+       "D16"
+      ],
+      "per_board": 1,
+      "unit": 0.0076,
+      "total": 0.08,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C158012",
+      "value": "CT",
+      "refs": [
+       "J6"
+      ],
+      "per_board": 1,
+      "unit": 0.0371,
+      "total": 0.37,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C492404",
+      "value": "SWD",
+      "refs": [
+       "J16"
+      ],
+      "per_board": 1,
+      "unit": 0.0305,
+      "total": 0.3,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C2937625",
+      "value": "UART",
+      "refs": [
+       "J17"
+      ],
+      "per_board": 1,
+      "unit": 0.0189,
+      "total": 0.19,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C492401",
+      "value": "REMOTE",
+      "refs": [
+       "J18"
+      ],
+      "per_board": 1,
+      "unit": 0.0168,
+      "total": 0.17,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C158012",
+      "value": "NTC HV sink",
+      "refs": [
+       "J19"
+      ],
+      "per_board": 1,
+      "unit": 0.0371,
+      "total": 0.37,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C158012",
+      "value": "NTC T1",
+      "refs": [
+       "J20"
+      ],
+      "per_board": 1,
+      "unit": 0.0371,
+      "total": 0.37,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C158012",
+      "value": "FAN 12V",
+      "refs": [
+       "J21"
+      ],
+      "per_board": 1,
+      "unit": 0.0371,
+      "total": 0.37,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C55194",
+      "value": "SLA-12VDC-SL-A",
+      "refs": [
+       "K1",
+       "K2"
+      ],
+      "per_board": 2,
+      "unit": 0.8742,
+      "total": 17.48,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C83468",
+      "value": "100uH",
+      "refs": [
+       "L1"
+      ],
+      "per_board": 1,
+      "unit": 0.126,
+      "total": 1.26,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C36414",
+      "value": "47uH",
+      "refs": [
+       "L2"
+      ],
+      "per_board": 1,
+      "unit": 0.0795,
+      "total": 0.8,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C7598614",
+      "value": "MGJ2D151802SC",
+      "refs": [
+       "PS1",
+       "PS2",
+       "PS3"
+      ],
+      "per_board": 3,
+      "unit": 2.1521,
+      "total": 64.56,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C108964",
+      "value": "IPT015N10N5",
+      "refs": [
+       "Q1",
+       "Q2",
+       "Q3",
+       "Q4",
+       "Q6",
+       "Q7",
+       "Q8",
+       "Q9",
+       "Q10",
+       "Q11",
+       "Q12",
+       "Q13"
+      ],
+      "per_board": 12,
+      "unit": 1.1916,
+      "total": 142.99,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C20917",
+      "value": "AO3400A",
+      "refs": [
+       "Q5",
+       "Q19",
+       "Q20",
+       "Q21"
+      ],
+      "per_board": 4,
+      "unit": 0.0779,
+      "total": 3.12,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C3278949",
+      "value": "IMW65R039M1H",
+      "refs": [
+       "Q14",
+       "Q15"
+      ],
+      "per_board": 2,
+      "unit": 13.6741,
+      "total": 273.48,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C537443",
+      "value": "IPW60R018CFD7",
+      "refs": [
+       "Q16",
+       "Q17"
+      ],
+      "per_board": 2,
+      "unit": 7.8301,
+      "total": 156.6,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C15127",
+      "value": "AO3401A",
+      "refs": [
+       "Q18",
+       "Q22"
+      ],
+      "per_board": 2,
+      "unit": 0.0788,
+      "total": 1.58,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C21190",
+      "value": "1k",
+      "refs": [
+       "R1",
+       "R84",
+       "R86",
+       "R87"
+      ],
+      "per_board": 4,
+      "unit": 0.0015,
+      "total": 0.06,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C25811",
+      "value": "200k",
+      "refs": [
+       "R2",
+       "R17"
+      ],
+      "per_board": 2,
+      "unit": 0.0015,
+      "total": 0.03,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C25804",
+      "value": "10k",
+      "refs": [
+       "R3",
+       "R25",
+       "R27",
+       "R29",
+       "R31",
+       "R33",
+       "R35",
+       "R37",
+       "R39",
+       "R44",
+       "R56",
+       "R58",
+       "R60",
+       "R62",
+       "R64",
+       "R67",
+       "R68",
+       "R74",
+       "R78",
+       "R80",
+       "R83",
+       "R85",
+       "R88",
+       "R89",
+       "R90"
+      ],
+      "per_board": 25,
+      "unit": 0.0017,
+      "total": 0.42,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C23164",
+      "value": "4.7R",
+      "refs": [
+       "R4",
+       "R5",
+       "R6",
+       "R7",
+       "R24",
+       "R26",
+       "R28",
+       "R30",
+       "R32",
+       "R34",
+       "R36",
+       "R38",
+       "R57",
+       "R59",
+       "R61",
+       "R63"
+      ],
+      "per_board": 16,
+      "unit": 0.0035,
+      "total": 0.56,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C1364887",
+      "value": "47R 5W",
+      "refs": [
+       "R8"
+      ],
+      "per_board": 1,
+      "unit": 0.7912,
+      "total": 7.91,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C26030",
+      "value": "1.5k",
+      "refs": [
+       "R9"
+      ],
+      "per_board": 1,
+      "unit": 0.0046,
+      "total": 0.05,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C25803",
+      "value": "100k",
+      "refs": [
+       "R10",
+       "R15",
+       "R21",
+       "R23",
+       "R69",
+       "R82",
+       "R92",
+       "R93"
+      ],
+      "per_board": 8,
+      "unit": 0.002,
+      "total": 0.16,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C7250",
+      "value": "10M",
+      "refs": [
+       "R11"
+      ],
+      "per_board": 1,
+      "unit": 0.0022,
+      "total": 0.02,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C17927",
+      "value": "1M",
+      "refs": [
+       "R12",
+       "R18",
+       "R51",
+       "R52",
+       "R53",
+       "R71",
+       "R72",
+       "R73",
+       "R75",
+       "R76",
+       "R77"
+      ],
+      "per_board": 11,
+      "unit": 0.0039,
+      "total": 0.43,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C23196",
+      "value": "51k",
+      "refs": [
+       "R13",
+       "R19"
+      ],
+      "per_board": 2,
+      "unit": 0.0015,
+      "total": 0.03,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C25808",
+      "value": "120k",
+      "refs": [
+       "R14"
+      ],
+      "per_board": 1,
+      "unit": 0.0015,
+      "total": 0.01,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C25981",
+      "value": "8.2k",
+      "refs": [
+       "R16"
+      ],
+      "per_board": 1,
+      "unit": 0.002,
+      "total": 0.02,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C22967",
+      "value": "27k",
+      "refs": [
+       "R20"
+      ],
+      "per_board": 1,
+      "unit": 0.0018,
+      "total": 0.02,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C23206",
+      "value": "56k",
+      "refs": [
+       "R22"
+      ],
+      "per_board": 1,
+      "unit": 0.0016,
+      "total": 0.02,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C4190",
+      "value": "2.2k",
+      "refs": [
+       "R40",
+       "R42",
+       "R65",
+       "R66"
+      ],
+      "per_board": 4,
+      "unit": 0.0015,
+      "total": 0.06,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C22859",
+      "value": "10R",
+      "refs": [
+       "R41",
+       "R43"
+      ],
+      "per_board": 2,
+      "unit": 0.0013,
+      "total": 0.03,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C17903",
+      "value": "10R 1206",
+      "refs": [
+       "R45"
+      ],
+      "per_board": 1,
+      "unit": 0.0048,
+      "total": 0.05,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C22775",
+      "value": "100R",
+      "refs": [
+       "R46",
+       "R70",
+       "R81",
+       "R91"
+      ],
+      "per_board": 4,
+      "unit": 0.0016,
+      "total": 0.06,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C965941",
+      "value": "220R 2W",
+      "refs": [
+       "R47"
+      ],
+      "per_board": 1,
+      "unit": 0.1217,
+      "total": 1.22,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C17986",
+      "value": "75k",
+      "refs": [
+       "R48",
+       "R49",
+       "R50"
+      ],
+      "per_board": 3,
+      "unit": 0.0048,
+      "total": 0.14,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C23260",
+      "value": "9.1k",
+      "refs": [
+       "R54"
+      ],
+      "per_board": 1,
+      "unit": 0.0023,
+      "total": 0.02,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C21189",
+      "value": "0R",
+      "refs": [
+       "R55",
+       "R79",
+       "R94",
+       "R95"
+      ],
+      "per_board": 4,
+      "unit": 0.002,
+      "total": 0.08,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C13564",
+      "value": "NTC 10k",
+      "refs": [
+       "TH1"
+      ],
+      "per_board": 1,
+      "unit": 0.0364,
+      "total": 0.36,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C82405",
+      "value": "ACS758LCB-100B",
+      "refs": [
+       "U1",
+       "U11"
+      ],
+      "per_board": 2,
+      "unit": 7.1317,
+      "total": 142.63,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C146286",
+      "value": "VOM1271T",
+      "refs": [
+       "U2",
+       "U3"
+      ],
+      "per_board": 2,
+      "unit": 1.3772,
+      "total": 27.54,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C477928",
+      "value": "LM5164",
+      "refs": [
+       "U4",
+       "U5"
+      ],
+      "per_board": 2,
+      "unit": 5.3215,
+      "total": 106.43,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C601651",
+      "value": "UCC21520DW",
+      "refs": [
+       "U6",
+       "U7",
+       "U9",
+       "U10"
+      ],
+      "per_board": 4,
+      "unit": 0.7293,
+      "total": 29.17,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C2999368",
+      "value": "AMC3330",
+      "refs": [
+       "U8",
+       "U12"
+      ],
+      "per_board": 2,
+      "unit": 4.7583,
+      "total": 95.17,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C521608",
+      "value": "STM32G474RET6",
+      "refs": [
+       "U13"
+      ],
+      "per_board": 1,
+      "unit": 11.2014,
+      "total": 112.01,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C115962",
+      "value": "8MHz",
+      "refs": [
+       "Y1"
+      ],
+      "per_board": 1,
+      "unit": 0.2457,
+      "total": 2.46,
+      "library": "basic"
+     }
+    ]
+   },
+   "total": 1846.41,
+   "unit": 184.64
+  },
+  "100": {
+   "pcb": {
+    "layers": 4,
+    "model_layers": 4,
+    "area_dm2": 5.263,
+    "boards": 100,
+    "board": 526.32,
+    "engineering": 25.0,
+    "testing": 43.68,
+    "film": 19.47,
+    "model": "high-volume rate x 5.26 dm\u00b2 x 100 + fees",
+    "finish": 0,
+    "extras": {},
+    "total": 614.47,
+    "unit": 6.145
+   },
+   "assembly": {
+    "mode": "economic",
+    "sides": [
+     "top"
+    ],
+    "boards": 100,
+    "setup": 8.18,
+    "stencil": 1.53,
+    "smt_joints": 116600,
+    "smt": 186.56,
+    "tht_joints": 16100,
+    "tht": 267.62,
+    "unique_parts": 68,
+    "extended_parts": 36,
+    "feeder": 110.52,
+    "xray_parts": 0,
+    "xray": 0.0,
+    "packing": 0.0,
+    "handling": 0.0,
+    "total": 574.41,
+    "unit": 5.744
+   },
+   "parts": {
+    "total": 13537.4,
+    "unit": 135.374,
+    "lines": [
+     {
+      "lcsc": "C14663",
+      "value": "100nF",
+      "refs": [
+       "C1",
+       "C11",
+       "C36",
+       "C40",
+       "C55",
+       "C58",
+       "C63",
+       "C66",
+       "C76",
+       "C81",
+       "C84",
+       "C87",
+       "C88",
+       "C89",
+       "C90",
+       "C92",
+       "C94",
+       "C95",
+       "C98",
+       "C99",
+       "C100"
+      ],
+      "per_board": 21,
+      "unit": 0.0034,
+      "total": 7.14,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C1604",
+      "value": "2.2nF",
+      "refs": [
+       "C2",
+       "C14",
+       "C21",
+       "C54",
+       "C60",
+       "C86"
+      ],
+      "per_board": 6,
+      "unit": 0.0043,
+      "total": 2.58,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C1582113",
+      "value": "470uF/100V",
+      "refs": [
+       "C3",
+       "C4",
+       "C5",
+       "C6",
+       "C7",
+       "C8",
+       "C9",
+       "C10"
+      ],
+      "per_board": 8,
+      "unit": 0.6431,
+      "total": 514.48,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C153036",
+      "value": "2.2uF/100V",
+      "refs": [
+       "C12",
+       "C19",
+       "C26",
+       "C27",
+       "C28",
+       "C29",
+       "C30",
+       "C31",
+       "C32",
+       "C33",
+       "C34",
+       "C35",
+       "C102",
+       "C103"
+      ],
+      "per_board": 14,
+      "unit": 0.0469,
+      "total": 65.66,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C28233",
+      "value": "100nF/100V",
+      "refs": [
+       "C13",
+       "C20"
+      ],
+      "per_board": 2,
+      "unit": 0.0094,
+      "total": 1.88,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C1613",
+      "value": "3.3nF",
+      "refs": [
+       "C15",
+       "C22"
+      ],
+      "per_board": 2,
+      "unit": 0.0056,
+      "total": 1.12,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C14858",
+      "value": "100pF",
+      "refs": [
+       "C16",
+       "C23",
+       "C45",
+       "C77",
+       "C80"
+      ],
+      "per_board": 5,
+      "unit": 0.0054,
+      "total": 2.7,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C45783",
+      "value": "22uF",
+      "refs": [
+       "C17",
+       "C18",
+       "C24",
+       "C25"
+      ],
+      "per_board": 4,
+      "unit": 0.0592,
+      "total": 23.68,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C28323",
+      "value": "1uF",
+      "refs": [
+       "C37",
+       "C38",
+       "C41",
+       "C42",
+       "C56",
+       "C57",
+       "C59",
+       "C64",
+       "C65",
+       "C67",
+       "C68",
+       "C82",
+       "C83",
+       "C85",
+       "C91",
+       "C93"
+      ],
+      "per_board": 16,
+      "unit": 0.0165,
+      "total": 26.4,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C15850",
+      "value": "10uF",
+      "refs": [
+       "C39",
+       "C43",
+       "C44",
+       "C69",
+       "C70",
+       "C71",
+       "C72",
+       "C73",
+       "C74",
+       "C75",
+       "C101"
+      ],
+      "per_board": 11,
+      "unit": 0.0141,
+      "total": 15.51,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C60331",
+      "value": "47pF/1kV",
+      "refs": [
+       "C46"
+      ],
+      "per_board": 1,
+      "unit": 0.0183,
+      "total": 1.83,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C3722071",
+      "value": "470uF/400V",
+      "refs": [
+       "C47",
+       "C48",
+       "C49"
+      ],
+      "per_board": 3,
+      "unit": 3.8288,
+      "total": 1148.64,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C361367",
+      "value": "1uF/450V",
+      "refs": [
+       "C50",
+       "C51"
+      ],
+      "per_board": 2,
+      "unit": 0.2963,
+      "total": 59.26,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C23743",
+      "value": "100nF/630V",
+      "refs": [
+       "C52",
+       "C53",
+       "C61",
+       "C62",
+       "C104",
+       "C105"
+      ],
+      "per_board": 6,
+      "unit": 0.1754,
+      "total": 105.24,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C125450",
+      "value": "3.3uF X2",
+      "refs": [
+       "C78",
+       "C79"
+      ],
+      "per_board": 2,
+      "unit": 0.5779,
+      "total": 115.58,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C1658",
+      "value": "30pF",
+      "refs": [
+       "C96",
+       "C97"
+      ],
+      "per_board": 2,
+      "unit": 0.0047,
+      "total": 0.94,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C2990376",
+      "value": "5.0SMDJ60A",
+      "refs": [
+       "D1",
+       "D2"
+      ],
+      "per_board": 2,
+      "unit": 0.2607,
+      "total": 52.14,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C2932746",
+      "value": "BZT52C15",
+      "refs": [
+       "D3"
+      ],
+      "per_board": 1,
+      "unit": 0.0153,
+      "total": 1.53,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C65010",
+      "value": "SS510",
+      "refs": [
+       "D4",
+       "D5"
+      ],
+      "per_board": 2,
+      "unit": 0.0398,
+      "total": 7.96,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C445494",
+      "value": "ES1D",
+      "refs": [
+       "D6",
+       "D7"
+      ],
+      "per_board": 2,
+      "unit": 0.0148,
+      "total": 2.96,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C47546",
+      "value": "BAT54S",
+      "refs": [
+       "D8",
+       "D9"
+      ],
+      "per_board": 2,
+      "unit": 0.0136,
+      "total": 2.72,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C535873",
+      "value": "IDH10G65C6",
+      "refs": [
+       "D10",
+       "D11",
+       "D12",
+       "D13"
+      ],
+      "per_board": 4,
+      "unit": 2.4191,
+      "total": 967.64,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C95872",
+      "value": "M7",
+      "refs": [
+       "D14",
+       "D17"
+      ],
+      "per_board": 2,
+      "unit": 0.01,
+      "total": 2.0,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C12624",
+      "value": "green",
+      "refs": [
+       "D15"
+      ],
+      "per_board": 1,
+      "unit": 0.0118,
+      "total": 1.18,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C2286",
+      "value": "red",
+      "refs": [
+       "D16"
+      ],
+      "per_board": 1,
+      "unit": 0.0076,
+      "total": 0.76,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C158012",
+      "value": "CT",
+      "refs": [
+       "J6"
+      ],
+      "per_board": 1,
+      "unit": 0.0371,
+      "total": 3.71,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C492404",
+      "value": "SWD",
+      "refs": [
+       "J16"
+      ],
+      "per_board": 1,
+      "unit": 0.0305,
+      "total": 3.05,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C2937625",
+      "value": "UART",
+      "refs": [
+       "J17"
+      ],
+      "per_board": 1,
+      "unit": 0.0189,
+      "total": 1.89,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C492401",
+      "value": "REMOTE",
+      "refs": [
+       "J18"
+      ],
+      "per_board": 1,
+      "unit": 0.0168,
+      "total": 1.68,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C158012",
+      "value": "NTC HV sink",
+      "refs": [
+       "J19"
+      ],
+      "per_board": 1,
+      "unit": 0.0371,
+      "total": 3.71,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C158012",
+      "value": "NTC T1",
+      "refs": [
+       "J20"
+      ],
+      "per_board": 1,
+      "unit": 0.0371,
+      "total": 3.71,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C158012",
+      "value": "FAN 12V",
+      "refs": [
+       "J21"
+      ],
+      "per_board": 1,
+      "unit": 0.0371,
+      "total": 3.71,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C55194",
+      "value": "SLA-12VDC-SL-A",
+      "refs": [
+       "K1",
+       "K2"
+      ],
+      "per_board": 2,
+      "unit": 0.6414,
+      "total": 128.28,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C83468",
+      "value": "100uH",
+      "refs": [
+       "L1"
+      ],
+      "per_board": 1,
+      "unit": 0.1015,
+      "total": 10.15,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C36414",
+      "value": "47uH",
+      "refs": [
+       "L2"
+      ],
+      "per_board": 1,
+      "unit": 0.0644,
+      "total": 6.44,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C7598614",
+      "value": "MGJ2D151802SC",
+      "refs": [
+       "PS1",
+       "PS2",
+       "PS3"
+      ],
+      "per_board": 3,
+      "unit": 1.8688,
+      "total": 560.64,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C108964",
+      "value": "IPT015N10N5",
+      "refs": [
+       "Q1",
+       "Q2",
+       "Q3",
+       "Q4",
+       "Q6",
+       "Q7",
+       "Q8",
+       "Q9",
+       "Q10",
+       "Q11",
+       "Q12",
+       "Q13"
+      ],
+      "per_board": 12,
+      "unit": 1.107,
+      "total": 1328.4,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C20917",
+      "value": "AO3400A",
+      "refs": [
+       "Q5",
+       "Q19",
+       "Q20",
+       "Q21"
+      ],
+      "per_board": 4,
+      "unit": 0.0532,
+      "total": 21.28,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C3278949",
+      "value": "IMW65R039M1H",
+      "refs": [
+       "Q14",
+       "Q15"
+      ],
+      "per_board": 2,
+      "unit": 13.6741,
+      "total": 2734.82,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C537443",
+      "value": "IPW60R018CFD7",
+      "refs": [
+       "Q16",
+       "Q17"
+      ],
+      "per_board": 2,
+      "unit": 6.3927,
+      "total": 1278.54,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C15127",
+      "value": "AO3401A",
+      "refs": [
+       "Q18",
+       "Q22"
+      ],
+      "per_board": 2,
+      "unit": 0.0536,
+      "total": 10.72,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C21190",
+      "value": "1k",
+      "refs": [
+       "R1",
+       "R84",
+       "R86",
+       "R87"
+      ],
+      "per_board": 4,
+      "unit": 0.0015,
+      "total": 0.6,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C25811",
+      "value": "200k",
+      "refs": [
+       "R2",
+       "R17"
+      ],
+      "per_board": 2,
+      "unit": 0.0015,
+      "total": 0.3,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C25804",
+      "value": "10k",
+      "refs": [
+       "R3",
+       "R25",
+       "R27",
+       "R29",
+       "R31",
+       "R33",
+       "R35",
+       "R37",
+       "R39",
+       "R44",
+       "R56",
+       "R58",
+       "R60",
+       "R62",
+       "R64",
+       "R67",
+       "R68",
+       "R74",
+       "R78",
+       "R80",
+       "R83",
+       "R85",
+       "R88",
+       "R89",
+       "R90"
+      ],
+      "per_board": 25,
+      "unit": 0.0013,
+      "total": 3.25,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C23164",
+      "value": "4.7R",
+      "refs": [
+       "R4",
+       "R5",
+       "R6",
+       "R7",
+       "R24",
+       "R26",
+       "R28",
+       "R30",
+       "R32",
+       "R34",
+       "R36",
+       "R38",
+       "R57",
+       "R59",
+       "R61",
+       "R63"
+      ],
+      "per_board": 16,
+      "unit": 0.0027,
+      "total": 4.32,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C1364887",
+      "value": "47R 5W",
+      "refs": [
+       "R8"
+      ],
+      "per_board": 1,
+      "unit": 0.5926,
+      "total": 59.26,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C26030",
+      "value": "1.5k",
+      "refs": [
+       "R9"
+      ],
+      "per_board": 1,
+      "unit": 0.0046,
+      "total": 0.46,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C25803",
+      "value": "100k",
+      "refs": [
+       "R10",
+       "R15",
+       "R21",
+       "R23",
+       "R69",
+       "R82",
+       "R92",
+       "R93"
+      ],
+      "per_board": 8,
+      "unit": 0.002,
+      "total": 1.6,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C7250",
+      "value": "10M",
+      "refs": [
+       "R11"
+      ],
+      "per_board": 1,
+      "unit": 0.0022,
+      "total": 0.22,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C17927",
+      "value": "1M",
+      "refs": [
+       "R12",
+       "R18",
+       "R51",
+       "R52",
+       "R53",
+       "R71",
+       "R72",
+       "R73",
+       "R75",
+       "R76",
+       "R77"
+      ],
+      "per_board": 11,
+      "unit": 0.003,
+      "total": 3.3,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C23196",
+      "value": "51k",
+      "refs": [
+       "R13",
+       "R19"
+      ],
+      "per_board": 2,
+      "unit": 0.0015,
+      "total": 0.3,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C25808",
+      "value": "120k",
+      "refs": [
+       "R14"
+      ],
+      "per_board": 1,
+      "unit": 0.0015,
+      "total": 0.15,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C25981",
+      "value": "8.2k",
+      "refs": [
+       "R16"
+      ],
+      "per_board": 1,
+      "unit": 0.002,
+      "total": 0.2,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C22967",
+      "value": "27k",
+      "refs": [
+       "R20"
+      ],
+      "per_board": 1,
+      "unit": 0.0018,
+      "total": 0.18,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C23206",
+      "value": "56k",
+      "refs": [
+       "R22"
+      ],
+      "per_board": 1,
+      "unit": 0.0016,
+      "total": 0.16,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C4190",
+      "value": "2.2k",
+      "refs": [
+       "R40",
+       "R42",
+       "R65",
+       "R66"
+      ],
+      "per_board": 4,
+      "unit": 0.0015,
+      "total": 0.6,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C22859",
+      "value": "10R",
+      "refs": [
+       "R41",
+       "R43"
+      ],
+      "per_board": 2,
+      "unit": 0.001,
+      "total": 0.2,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C17903",
+      "value": "10R 1206",
+      "refs": [
+       "R45"
+      ],
+      "per_board": 1,
+      "unit": 0.0048,
+      "total": 0.48,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C22775",
+      "value": "100R",
+      "refs": [
+       "R46",
+       "R70",
+       "R81",
+       "R91"
+      ],
+      "per_board": 4,
+      "unit": 0.0016,
+      "total": 0.64,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C965941",
+      "value": "220R 2W",
+      "refs": [
+       "R47"
+      ],
+      "per_board": 1,
+      "unit": 0.0997,
+      "total": 9.97,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C17986",
+      "value": "75k",
+      "refs": [
+       "R48",
+       "R49",
+       "R50"
+      ],
+      "per_board": 3,
+      "unit": 0.0048,
+      "total": 1.44,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C23260",
+      "value": "9.1k",
+      "refs": [
+       "R54"
+      ],
+      "per_board": 1,
+      "unit": 0.0023,
+      "total": 0.23,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C21189",
+      "value": "0R",
+      "refs": [
+       "R55",
+       "R79",
+       "R94",
+       "R95"
+      ],
+      "per_board": 4,
+      "unit": 0.002,
+      "total": 0.8,
+      "library": "basic"
+     },
+     {
+      "lcsc": "C13564",
+      "value": "NTC 10k",
+      "refs": [
+       "TH1"
+      ],
+      "per_board": 1,
+      "unit": 0.0294,
+      "total": 2.94,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C82405",
+      "value": "ACS758LCB-100B",
+      "refs": [
+       "U1",
+       "U11"
+      ],
+      "per_board": 2,
+      "unit": 5.5527,
+      "total": 1110.54,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C146286",
+      "value": "VOM1271T",
+      "refs": [
+       "U2",
+       "U3"
+      ],
+      "per_board": 2,
+      "unit": 1.0549,
+      "total": 210.98,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C477928",
+      "value": "LM5164",
+      "refs": [
+       "U4",
+       "U5"
+      ],
+      "per_board": 2,
+      "unit": 4.5695,
+      "total": 913.9,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C601651",
+      "value": "UCC21520DW",
+      "refs": [
+       "U6",
+       "U7",
+       "U9",
+       "U10"
+      ],
+      "per_board": 4,
+      "unit": 0.6398,
+      "total": 255.92,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C2999368",
+      "value": "AMC3330",
+      "refs": [
+       "U8",
+       "U12"
+      ],
+      "per_board": 2,
+      "unit": 4.003,
+      "total": 800.6,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C521608",
+      "value": "STM32G474RET6",
+      "refs": [
+       "U13"
+      ],
+      "per_board": 1,
+      "unit": 9.0331,
+      "total": 903.31,
+      "library": "extended"
+     },
+     {
+      "lcsc": "C115962",
+      "value": "8MHz",
+      "refs": [
+       "Y1"
+      ],
+      "per_board": 1,
+      "unit": 0.1829,
+      "total": 18.29,
+      "library": "basic"
+     }
+    ]
+   },
+   "total": 14726.28,
+   "unit": 147.26
+  }
+ },
+ "drivers": [
+  {
+   "what": "feeder loading, 36 extended parts",
+   "usd": 110.52,
+   "kind": "fee",
+   "change": "swap extended parts for basic ones (each saves the loading fee)"
+  },
+  {
+   "what": "PCB (low-volume rate x 5.26 dm\u00b2 x 5 + fees)",
+   "usd": 57.45,
+   "kind": "pcb",
+   "change": "fewer layers, a smaller board, or more boards per order (the engineering fee is fixed)"
+  },
+  {
+   "what": "IMW65R039M1H (C3278949) x2/board",
+   "usd": 28.35,
+   "kind": "part",
+   "change": "a cheaper or basic-library alternative, or fewer of them; price ladder drops at higher quantities"
+  }
+ ],
+ "findings": [
+  {
+   "rule": "cost.pcb-oversize",
+   "severity": "low",
+   "description": "Board 258.0 x 204.0 mm is above 100 x 100: no special offer at 5/10 pieces",
+   "refs": [],
+   "fix": ""
+  }
+ ],
+ "summary": {
+  "lines": 71,
+  "no_price_lines": 0,
+  "unique_parts": 68,
+  "extended_parts": 36
+ },
+ "notes": [
+  "Shipping and tax are not included.",
+  "Below 5 boards the PCB price is the 5-piece price (the minimum order).",
+  "Parts: catalogue unit price at (boards x per board); JLCPCB's attrition and minimum per reel are ignored.",
+  "Lines without an LCSC number or not in the parts database count $0 (see cost.no-price) and pay the extended-part loading fee.",
+  "PCB prices sampled 2026-10-14 on https://cart.jlcpcb.com/quote; assembly fees from https://jlcpcb.com/help/article/pcb-assembly-price."
+ ]
+}

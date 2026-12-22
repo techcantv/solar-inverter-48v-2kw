@@ -1,0 +1,1461 @@
+{
+ "mcu": {
+  "ref": "U13",
+  "value": "STM32G474RET6",
+  "part": "STM32G474RETx",
+  "family": "stm32",
+  "pins": 64
+ },
+ "pins": [
+  {
+   "pin": "1",
+   "name": "VBAT",
+   "type": "power_in",
+   "net": "+3V3",
+   "signal": false,
+   "ident": null,
+   "direction": null
+  },
+  {
+   "pin": "2",
+   "name": "PC13",
+   "type": "bidirectional",
+   "net": "unconnected-(U13-PC13-Pad2)",
+   "signal": false,
+   "ident": null,
+   "port": "C",
+   "gpio": 13,
+   "direction": null
+  },
+  {
+   "pin": "3",
+   "name": "PC14",
+   "type": "bidirectional",
+   "net": "unconnected-(U13-PC14-Pad3)",
+   "signal": false,
+   "ident": null,
+   "port": "C",
+   "gpio": 14,
+   "direction": null
+  },
+  {
+   "pin": "4",
+   "name": "PC15",
+   "type": "bidirectional",
+   "net": "unconnected-(U13-PC15-Pad4)",
+   "signal": false,
+   "ident": null,
+   "port": "C",
+   "gpio": 15,
+   "direction": null
+  },
+  {
+   "pin": "5",
+   "name": "PF0",
+   "type": "bidirectional",
+   "net": "OSC_IN",
+   "signal": true,
+   "ident": "OSC_IN",
+   "port": "F",
+   "gpio": 0,
+   "direction": null
+  },
+  {
+   "pin": "6",
+   "name": "PF1",
+   "type": "bidirectional",
+   "net": "OSC_OUT",
+   "signal": true,
+   "ident": "OSC_OUT",
+   "port": "F",
+   "gpio": 1,
+   "direction": null
+  },
+  {
+   "pin": "7",
+   "name": "PG10",
+   "type": "bidirectional",
+   "net": "NRST",
+   "signal": true,
+   "ident": "NRST",
+   "port": "G",
+   "gpio": 10,
+   "direction": null
+  },
+  {
+   "pin": "8",
+   "name": "PC0",
+   "type": "bidirectional",
+   "net": "IIN",
+   "signal": true,
+   "ident": "IIN",
+   "port": "C",
+   "gpio": 0,
+   "direction": null
+  },
+  {
+   "pin": "9",
+   "name": "PC1",
+   "type": "bidirectional",
+   "net": "VBAT_S",
+   "signal": true,
+   "ident": "VBAT_S",
+   "port": "C",
+   "gpio": 1,
+   "direction": null
+  },
+  {
+   "pin": "10",
+   "name": "PC2",
+   "type": "bidirectional",
+   "net": "NTC_PRI",
+   "signal": true,
+   "ident": "NTC_PRI",
+   "port": "C",
+   "gpio": 2,
+   "direction": null
+  },
+  {
+   "pin": "11",
+   "name": "PC3",
+   "type": "bidirectional",
+   "net": "NTC_HV",
+   "signal": true,
+   "ident": "NTC_HV",
+   "port": "C",
+   "gpio": 3,
+   "direction": null
+  },
+  {
+   "pin": "12",
+   "name": "PA0",
+   "type": "bidirectional",
+   "net": "VBUS_P",
+   "signal": true,
+   "ident": "VBUS_P",
+   "port": "A",
+   "gpio": 0,
+   "direction": null
+  },
+  {
+   "pin": "13",
+   "name": "PA1",
+   "type": "bidirectional",
+   "net": "VBUS_N",
+   "signal": true,
+   "ident": "VBUS_N",
+   "port": "A",
+   "gpio": 1,
+   "direction": null
+  },
+  {
+   "pin": "14",
+   "name": "PA2",
+   "type": "bidirectional",
+   "net": "unconnected-(U13-PA2-Pad14)",
+   "signal": false,
+   "ident": null,
+   "port": "A",
+   "gpio": 2,
+   "direction": null
+  },
+  {
+   "pin": "15",
+   "name": "VSS",
+   "type": "power_in",
+   "net": "GND",
+   "signal": false,
+   "ident": null,
+   "direction": null
+  },
+  {
+   "pin": "16",
+   "name": "VDD",
+   "type": "power_in",
+   "net": "+3V3",
+   "signal": false,
+   "ident": null,
+   "direction": null
+  },
+  {
+   "pin": "17",
+   "name": "PA3",
+   "type": "bidirectional",
+   "net": "NTC_XF",
+   "signal": true,
+   "ident": "NTC_XF",
+   "port": "A",
+   "gpio": 3,
+   "direction": null
+  },
+  {
+   "pin": "18",
+   "name": "PA4",
+   "type": "bidirectional",
+   "net": "REMOTE",
+   "signal": true,
+   "ident": "REMOTE",
+   "port": "A",
+   "gpio": 4,
+   "direction": null
+  },
+  {
+   "pin": "19",
+   "name": "PA5",
+   "type": "bidirectional",
+   "net": "unconnected-(U13-PA5-Pad19)",
+   "signal": false,
+   "ident": null,
+   "port": "A",
+   "gpio": 5,
+   "direction": null
+  },
+  {
+   "pin": "20",
+   "name": "PA6",
+   "type": "bidirectional",
+   "net": "VOUT_P",
+   "signal": true,
+   "ident": "VOUT_P",
+   "port": "A",
+   "gpio": 6,
+   "direction": null
+  },
+  {
+   "pin": "21",
+   "name": "PA7",
+   "type": "bidirectional",
+   "net": "VOUT_N",
+   "signal": true,
+   "ident": "VOUT_N",
+   "port": "A",
+   "gpio": 7,
+   "direction": null
+  },
+  {
+   "pin": "22",
+   "name": "PC4",
+   "type": "bidirectional",
+   "net": "DIAG_VB",
+   "signal": true,
+   "ident": "DIAG_VB",
+   "port": "C",
+   "gpio": 4,
+   "direction": null
+  },
+  {
+   "pin": "23",
+   "name": "PC5",
+   "type": "bidirectional",
+   "net": "DIAG_VO",
+   "signal": true,
+   "ident": "DIAG_VO",
+   "port": "C",
+   "gpio": 5,
+   "direction": null
+  },
+  {
+   "pin": "24",
+   "name": "PB0",
+   "type": "bidirectional",
+   "net": "CS_PSFB",
+   "signal": true,
+   "ident": "CS_PSFB",
+   "port": "B",
+   "gpio": 0,
+   "direction": "out"
+  },
+  {
+   "pin": "25",
+   "name": "PB1",
+   "type": "bidirectional",
+   "net": "IOUT",
+   "signal": true,
+   "ident": "IOUT",
+   "port": "B",
+   "gpio": 1,
+   "direction": null
+  },
+  {
+   "pin": "26",
+   "name": "PB2",
+   "type": "bidirectional",
+   "net": "DRV_DIS",
+   "signal": true,
+   "ident": "DRV_DIS",
+   "port": "B",
+   "gpio": 2,
+   "direction": null
+  },
+  {
+   "pin": "27",
+   "name": "VSSA",
+   "type": "power_in",
+   "net": "GND",
+   "signal": false,
+   "ident": null,
+   "direction": null
+  },
+  {
+   "pin": "28",
+   "name": "VREF+",
+   "type": "input",
+   "net": "+3V3",
+   "signal": false,
+   "ident": null,
+   "direction": null
+  },
+  {
+   "pin": "29",
+   "name": "VDDA",
+   "type": "power_in",
+   "net": "+3V3",
+   "signal": false,
+   "ident": null,
+   "direction": null
+  },
+  {
+   "pin": "30",
+   "name": "PB10",
+   "type": "bidirectional",
+   "net": "unconnected-(U13-PB10-Pad30)",
+   "signal": false,
+   "ident": null,
+   "port": "B",
+   "gpio": 10,
+   "direction": null
+  },
+  {
+   "pin": "31",
+   "name": "VSS",
+   "type": "passive",
+   "net": "GND",
+   "signal": false,
+   "ident": null,
+   "direction": null
+  },
+  {
+   "pin": "32",
+   "name": "VDD",
+   "type": "power_in",
+   "net": "+3V3",
+   "signal": false,
+   "ident": null,
+   "direction": null
+  },
+  {
+   "pin": "33",
+   "name": "PB11",
+   "type": "bidirectional",
+   "net": "unconnected-(U13-PB11-Pad33)",
+   "signal": false,
+   "ident": null,
+   "port": "B",
+   "gpio": 11,
+   "direction": null
+  },
+  {
+   "pin": "34",
+   "name": "PB12",
+   "type": "bidirectional",
+   "net": "PWM_HFH",
+   "signal": true,
+   "ident": "PWM_HFH",
+   "port": "B",
+   "gpio": 12,
+   "direction": null
+  },
+  {
+   "pin": "35",
+   "name": "PB13",
+   "type": "bidirectional",
+   "net": "PWM_HFL",
+   "signal": true,
+   "ident": "PWM_HFL",
+   "port": "B",
+   "gpio": 13,
+   "direction": null
+  },
+  {
+   "pin": "36",
+   "name": "PB14",
+   "type": "bidirectional",
+   "net": "PWM_LFH",
+   "signal": true,
+   "ident": "PWM_LFH",
+   "port": "B",
+   "gpio": 14,
+   "direction": null
+  },
+  {
+   "pin": "37",
+   "name": "PB15",
+   "type": "bidirectional",
+   "net": "PWM_LFL",
+   "signal": true,
+   "ident": "PWM_LFL",
+   "port": "B",
+   "gpio": 15,
+   "direction": null
+  },
+  {
+   "pin": "38",
+   "name": "PC6",
+   "type": "bidirectional",
+   "net": "unconnected-(U13-PC6-Pad38)",
+   "signal": false,
+   "ident": null,
+   "port": "C",
+   "gpio": 6,
+   "direction": null
+  },
+  {
+   "pin": "39",
+   "name": "PC7",
+   "type": "bidirectional",
+   "net": "unconnected-(U13-PC7-Pad39)",
+   "signal": false,
+   "ident": null,
+   "port": "C",
+   "gpio": 7,
+   "direction": null
+  },
+  {
+   "pin": "40",
+   "name": "PC8",
+   "type": "bidirectional",
+   "net": "unconnected-(U13-PC8-Pad40)",
+   "signal": false,
+   "ident": null,
+   "port": "C",
+   "gpio": 8,
+   "direction": null
+  },
+  {
+   "pin": "41",
+   "name": "PC9",
+   "type": "bidirectional",
+   "net": "unconnected-(U13-PC9-Pad41)",
+   "signal": false,
+   "ident": null,
+   "port": "C",
+   "gpio": 9,
+   "direction": null
+  },
+  {
+   "pin": "42",
+   "name": "PA8",
+   "type": "bidirectional",
+   "net": "PWM_AH",
+   "signal": true,
+   "ident": "PWM_AH",
+   "port": "A",
+   "gpio": 8,
+   "direction": null
+  },
+  {
+   "pin": "43",
+   "name": "PA9",
+   "type": "bidirectional",
+   "net": "PWM_AL",
+   "signal": true,
+   "ident": "PWM_AL",
+   "port": "A",
+   "gpio": 9,
+   "direction": null
+  },
+  {
+   "pin": "44",
+   "name": "PA10",
+   "type": "bidirectional",
+   "net": "PWM_BH",
+   "signal": true,
+   "ident": "PWM_BH",
+   "port": "A",
+   "gpio": 10,
+   "direction": null
+  },
+  {
+   "pin": "45",
+   "name": "PA11",
+   "type": "bidirectional",
+   "net": "PWM_BL",
+   "signal": true,
+   "ident": "PWM_BL",
+   "port": "A",
+   "gpio": 11,
+   "direction": null
+  },
+  {
+   "pin": "46",
+   "name": "PA12",
+   "type": "bidirectional",
+   "net": "unconnected-(U13-PA12-Pad46)",
+   "signal": false,
+   "ident": null,
+   "port": "A",
+   "gpio": 12,
+   "direction": null
+  },
+  {
+   "pin": "47",
+   "name": "VSS",
+   "type": "passive",
+   "net": "GND",
+   "signal": false,
+   "ident": null,
+   "direction": null
+  },
+  {
+   "pin": "48",
+   "name": "VDD",
+   "type": "power_in",
+   "net": "+3V3",
+   "signal": false,
+   "ident": null,
+   "direction": null
+  },
+  {
+   "pin": "49",
+   "name": "PA13",
+   "type": "bidirectional",
+   "net": "SWDIO",
+   "signal": true,
+   "ident": "SWDIO",
+   "port": "A",
+   "gpio": 13,
+   "direction": null
+  },
+  {
+   "pin": "50",
+   "name": "PA14",
+   "type": "bidirectional",
+   "net": "SWCLK",
+   "signal": true,
+   "ident": "SWCLK",
+   "port": "A",
+   "gpio": 14,
+   "direction": null
+  },
+  {
+   "pin": "51",
+   "name": "PA15",
+   "type": "bidirectional",
+   "net": "unconnected-(U13-PA15-Pad51)",
+   "signal": false,
+   "ident": null,
+   "port": "A",
+   "gpio": 15,
+   "direction": null
+  },
+  {
+   "pin": "52",
+   "name": "PC10",
+   "type": "bidirectional",
+   "net": "UART_TX",
+   "signal": true,
+   "ident": "UART_TX",
+   "port": "C",
+   "gpio": 10,
+   "direction": null
+  },
+  {
+   "pin": "53",
+   "name": "PC11",
+   "type": "bidirectional",
+   "net": "UART_RX",
+   "signal": true,
+   "ident": "UART_RX",
+   "port": "C",
+   "gpio": 11,
+   "direction": null
+  },
+  {
+   "pin": "54",
+   "name": "PC12",
+   "type": "bidirectional",
+   "net": "LED_RUN",
+   "signal": true,
+   "ident": "LED_RUN",
+   "port": "C",
+   "gpio": 12,
+   "direction": "out"
+  },
+  {
+   "pin": "55",
+   "name": "PD2",
+   "type": "bidirectional",
+   "net": "LED_FLT",
+   "signal": true,
+   "ident": "LED_FLT",
+   "port": "D",
+   "gpio": 2,
+   "direction": "out"
+  },
+  {
+   "pin": "56",
+   "name": "PB3",
+   "type": "bidirectional",
+   "net": "unconnected-(U13-PB3-Pad56)",
+   "signal": false,
+   "ident": null,
+   "port": "B",
+   "gpio": 3,
+   "direction": null
+  },
+  {
+   "pin": "57",
+   "name": "PB4",
+   "type": "bidirectional",
+   "net": "SW_EN",
+   "signal": true,
+   "ident": "SW_EN",
+   "port": "B",
+   "gpio": 4,
+   "direction": "out"
+  },
+  {
+   "pin": "58",
+   "name": "PB5",
+   "type": "bidirectional",
+   "net": "GD_EN",
+   "signal": true,
+   "ident": "GD_EN",
+   "port": "B",
+   "gpio": 5,
+   "direction": "out"
+  },
+  {
+   "pin": "59",
+   "name": "PB6",
+   "type": "bidirectional",
+   "net": "RLY_PWM",
+   "signal": true,
+   "ident": "RLY_PWM",
+   "port": "B",
+   "gpio": 6,
+   "direction": null
+  },
+  {
+   "pin": "60",
+   "name": "PB7",
+   "type": "bidirectional",
+   "net": "FAN_PWM",
+   "signal": true,
+   "ident": "FAN_PWM",
+   "port": "B",
+   "gpio": 7,
+   "direction": null
+  },
+  {
+   "pin": "61",
+   "name": "PB8",
+   "type": "bidirectional",
+   "net": "BOOT0",
+   "signal": true,
+   "ident": "BOOT0",
+   "port": "B",
+   "gpio": 8,
+   "direction": null
+  },
+  {
+   "pin": "62",
+   "name": "PB9",
+   "type": "bidirectional",
+   "net": "SNS_EN_N",
+   "signal": true,
+   "ident": "SNS_EN_N",
+   "port": "B",
+   "gpio": 9,
+   "direction": "out"
+  },
+  {
+   "pin": "63",
+   "name": "VSS",
+   "type": "passive",
+   "net": "GND",
+   "signal": false,
+   "ident": null,
+   "direction": null
+  },
+  {
+   "pin": "64",
+   "name": "VDD",
+   "type": "power_in",
+   "net": "+3V3",
+   "signal": false,
+   "ident": null,
+   "direction": null
+  }
+ ],
+ "nets": [
+  {
+   "net": "+15V",
+   "ident": "P15V",
+   "pins": 21
+  },
+  {
+   "net": "+15V_GD",
+   "ident": "P15V_GD",
+   "pins": 5
+  },
+  {
+   "net": "+3V3",
+   "ident": "P3V3",
+   "pins": 40
+  },
+  {
+   "net": "+3V3_SNS",
+   "ident": "P3V3_SNS",
+   "pins": 13
+  },
+  {
+   "net": "AC_L",
+   "ident": "AC_L",
+   "pins": 2
+  },
+  {
+   "net": "AC_N",
+   "ident": "AC_N",
+   "pins": 2
+  },
+  {
+   "net": "BAT+",
+   "ident": "BAT",
+   "pins": 2
+  },
+  {
+   "net": "BAT_N",
+   "ident": "BAT_N",
+   "pins": 3
+  },
+  {
+   "net": "BLD1",
+   "ident": "BLD1",
+   "pins": 2
+  },
+  {
+   "net": "BLD2",
+   "ident": "BLD2",
+   "pins": 2
+  },
+  {
+   "net": "BOOT0",
+   "ident": "BOOT0",
+   "pins": 2
+  },
+  {
+   "net": "BOOTR_A",
+   "ident": "BOOTR_A",
+   "pins": 2
+  },
+  {
+   "net": "BOOTR_B",
+   "ident": "BOOTR_B",
+   "pins": 2
+  },
+  {
+   "net": "BOOT_A",
+   "ident": "BOOT_A",
+   "pins": 4
+  },
+  {
+   "net": "BOOT_B",
+   "ident": "BOOT_B",
+   "pins": 4
+  },
+  {
+   "net": "BST15",
+   "ident": "BST15",
+   "pins": 2
+  },
+  {
+   "net": "BST3",
+   "ident": "BST3",
+   "pins": 2
+  },
+  {
+   "net": "CS_PSFB",
+   "ident": "CS_PSFB",
+   "pins": 3
+  },
+  {
+   "net": "CS_RAW",
+   "ident": "CS_RAW",
+   "pins": 4
+  },
+  {
+   "net": "CT_A",
+   "ident": "CT_A",
+   "pins": 2
+  },
+  {
+   "net": "CT_B",
+   "ident": "CT_B",
+   "pins": 2
+  },
+  {
+   "net": "DCG_VB",
+   "ident": "DCG_VB",
+   "pins": 4
+  },
+  {
+   "net": "DCG_VO",
+   "ident": "DCG_VO",
+   "pins": 4
+  },
+  {
+   "net": "DCO_VB",
+   "ident": "DCO_VB",
+   "pins": 4
+  },
+  {
+   "net": "DCO_VO",
+   "ident": "DCO_VO",
+   "pins": 4
+  },
+  {
+   "net": "DIAG_VB",
+   "ident": "DIAG_VB",
+   "pins": 3
+  },
+  {
+   "net": "DIAG_VO",
+   "ident": "DIAG_VO",
+   "pins": 3
+  },
+  {
+   "net": "DRV_DIS",
+   "ident": "DRV_DIS",
+   "pins": 6
+  },
+  {
+   "net": "DT_PWM_AH",
+   "ident": "DT_PWM_AH",
+   "pins": 2
+  },
+  {
+   "net": "DT_PWM_BH",
+   "ident": "DT_PWM_BH",
+   "pins": 2
+  },
+  {
+   "net": "DT_PWM_HFH",
+   "ident": "DT_PWM_HFH",
+   "pins": 2
+  },
+  {
+   "net": "DT_PWM_LFH",
+   "ident": "DT_PWM_LFH",
+   "pins": 2
+  },
+  {
+   "net": "EN15",
+   "ident": "EN15",
+   "pins": 3
+  },
+  {
+   "net": "EN3",
+   "ident": "EN3",
+   "pins": 3
+  },
+  {
+   "net": "FAN_G",
+   "ident": "FAN_G",
+   "pins": 3
+  },
+  {
+   "net": "FAN_N",
+   "ident": "FAN_N",
+   "pins": 3
+  },
+  {
+   "net": "FAN_PWM",
+   "ident": "FAN_PWM",
+   "pins": 2
+  },
+  {
+   "net": "FB15",
+   "ident": "FB15",
+   "pins": 4
+  },
+  {
+   "net": "FB3",
+   "ident": "FB3",
+   "pins": 4
+  },
+  {
+   "net": "G1",
+   "ident": "G1",
+   "pins": 2
+  },
+  {
+   "net": "G10",
+   "ident": "G10",
+   "pins": 2
+  },
+  {
+   "net": "G11",
+   "ident": "G11",
+   "pins": 2
+  },
+  {
+   "net": "G12",
+   "ident": "G12",
+   "pins": 2
+  },
+  {
+   "net": "G13",
+   "ident": "G13",
+   "pins": 3
+  },
+  {
+   "net": "G14",
+   "ident": "G14",
+   "pins": 3
+  },
+  {
+   "net": "G15",
+   "ident": "G15",
+   "pins": 3
+  },
+  {
+   "net": "G16",
+   "ident": "G16",
+   "pins": 3
+  },
+  {
+   "net": "G2",
+   "ident": "G2",
+   "pins": 2
+  },
+  {
+   "net": "G3",
+   "ident": "G3",
+   "pins": 2
+  },
+  {
+   "net": "G4",
+   "ident": "G4",
+   "pins": 2
+  },
+  {
+   "net": "G5",
+   "ident": "G5",
+   "pins": 2
+  },
+  {
+   "net": "G6",
+   "ident": "G6",
+   "pins": 2
+  },
+  {
+   "net": "G7",
+   "ident": "G7",
+   "pins": 2
+  },
+  {
+   "net": "G8",
+   "ident": "G8",
+   "pins": 2
+  },
+  {
+   "net": "G9",
+   "ident": "G9",
+   "pins": 2
+  },
+  {
+   "net": "GDSW_G",
+   "ident": "GDSW_G",
+   "pins": 3
+  },
+  {
+   "net": "GDSW_N",
+   "ident": "GDSW_N",
+   "pins": 2
+  },
+  {
+   "net": "GD_EN",
+   "ident": "GD_EN",
+   "pins": 3
+  },
+  {
+   "net": "GD_HFH",
+   "ident": "GD_HFH",
+   "pins": 2
+  },
+  {
+   "net": "GD_HFL",
+   "ident": "GD_HFL",
+   "pins": 2
+  },
+  {
+   "net": "GD_LFH",
+   "ident": "GD_LFH",
+   "pins": 2
+  },
+  {
+   "net": "GD_LFL",
+   "ident": "GD_LFL",
+   "pins": 2
+  },
+  {
+   "net": "GH_A",
+   "ident": "GH_A",
+   "pins": 5
+  },
+  {
+   "net": "GH_B",
+   "ident": "GH_B",
+   "pins": 5
+  },
+  {
+   "net": "GL_A",
+   "ident": "GL_A",
+   "pins": 5
+  },
+  {
+   "net": "GL_B",
+   "ident": "GL_B",
+   "pins": 5
+  },
+  {
+   "net": "GND",
+   "ident": "GND",
+   "pins": 131
+  },
+  {
+   "net": "HFH_VN",
+   "ident": "HFH_VN",
+   "pins": 4
+  },
+  {
+   "net": "HFH_VP",
+   "ident": "HFH_VP",
+   "pins": 4
+  },
+  {
+   "net": "HLDO_VB",
+   "ident": "HLDO_VB",
+   "pins": 2
+  },
+  {
+   "net": "HLDO_VO",
+   "ident": "HLDO_VO",
+   "pins": 2
+  },
+  {
+   "net": "HVN",
+   "ident": "HVN",
+   "pins": 33
+  },
+  {
+   "net": "HVP",
+   "ident": "HVP",
+   "pins": 16
+  },
+  {
+   "net": "IIN",
+   "ident": "IIN",
+   "pins": 3
+  },
+  {
+   "net": "IIN_RAW",
+   "ident": "IIN_RAW",
+   "pins": 2
+  },
+  {
+   "net": "IOUT",
+   "ident": "IOUT",
+   "pins": 3
+  },
+  {
+   "net": "IOUT_RAW",
+   "ident": "IOUT_RAW",
+   "pins": 2
+  },
+  {
+   "net": "LDO_VB",
+   "ident": "LDO_VB",
+   "pins": 3
+  },
+  {
+   "net": "LDO_VO",
+   "ident": "LDO_VO",
+   "pins": 3
+  },
+  {
+   "net": "LED_FLT",
+   "ident": "LED_FLT",
+   "pins": 2
+  },
+  {
+   "net": "LED_FLT_A",
+   "ident": "LED_FLT_A",
+   "pins": 2
+  },
+  {
+   "net": "LED_RUN",
+   "ident": "LED_RUN",
+   "pins": 2
+  },
+  {
+   "net": "LED_RUN_A",
+   "ident": "LED_RUN_A",
+   "pins": 2
+  },
+  {
+   "net": "LFH_VN",
+   "ident": "LFH_VN",
+   "pins": 4
+  },
+  {
+   "net": "LFH_VP",
+   "ident": "LFH_VP",
+   "pins": 4
+  },
+  {
+   "net": "LINE_F",
+   "ident": "LINE_F",
+   "pins": 5
+  },
+  {
+   "net": "LOUT_A",
+   "ident": "LOUT_A",
+   "pins": 2
+  },
+  {
+   "net": "LS_VN",
+   "ident": "LS_VN",
+   "pins": 6
+  },
+  {
+   "net": "LS_VP",
+   "ident": "LS_VP",
+   "pins": 6
+  },
+  {
+   "net": "MID",
+   "ident": "MID",
+   "pins": 8
+  },
+  {
+   "net": "NRST",
+   "ident": "NRST",
+   "pins": 3
+  },
+  {
+   "net": "NTC_HV",
+   "ident": "NTC_HV",
+   "pins": 4
+  },
+  {
+   "net": "NTC_PRI",
+   "ident": "NTC_PRI",
+   "pins": 4
+  },
+  {
+   "net": "NTC_XF",
+   "ident": "NTC_XF",
+   "pins": 4
+  },
+  {
+   "net": "OSC_IN",
+   "ident": "OSC_IN",
+   "pins": 3
+  },
+  {
+   "net": "OSC_OUT",
+   "ident": "OSC_OUT",
+   "pins": 3
+  },
+  {
+   "net": "PE",
+   "ident": "PE",
+   "pins": 3
+  },
+  {
+   "net": "PRI_A",
+   "ident": "PRI_A",
+   "pins": 3
+  },
+  {
+   "net": "PV_A",
+   "ident": "PV_A",
+   "pins": 2
+  },
+  {
+   "net": "PV_K1",
+   "ident": "PV_K1",
+   "pins": 2
+  },
+  {
+   "net": "PV_K2",
+   "ident": "PV_K2",
+   "pins": 2
+  },
+  {
+   "net": "PV_MID",
+   "ident": "PV_MID",
+   "pins": 2
+  },
+  {
+   "net": "PWM_AH",
+   "ident": "PWM_AH",
+   "pins": 2
+  },
+  {
+   "net": "PWM_AL",
+   "ident": "PWM_AL",
+   "pins": 2
+  },
+  {
+   "net": "PWM_BH",
+   "ident": "PWM_BH",
+   "pins": 2
+  },
+  {
+   "net": "PWM_BL",
+   "ident": "PWM_BL",
+   "pins": 2
+  },
+  {
+   "net": "PWM_HFH",
+   "ident": "PWM_HFH",
+   "pins": 2
+  },
+  {
+   "net": "PWM_HFL",
+   "ident": "PWM_HFL",
+   "pins": 2
+  },
+  {
+   "net": "PWM_LFH",
+   "ident": "PWM_LFH",
+   "pins": 2
+  },
+  {
+   "net": "PWM_LFL",
+   "ident": "PWM_LFL",
+   "pins": 2
+  },
+  {
+   "net": "RECT_P",
+   "ident": "RECT_P",
+   "pins": 3
+  },
+  {
+   "net": "REMOTE",
+   "ident": "REMOTE",
+   "pins": 4
+  },
+  {
+   "net": "REMOTE_IN",
+   "ident": "REMOTE_IN",
+   "pins": 2
+  },
+  {
+   "net": "RIP15",
+   "ident": "RIP15",
+   "pins": 3
+  },
+  {
+   "net": "RIP3",
+   "ident": "RIP3",
+   "pins": 3
+  },
+  {
+   "net": "RLY_G",
+   "ident": "RLY_G",
+   "pins": 3
+  },
+  {
+   "net": "RLY_N",
+   "ident": "RLY_N",
+   "pins": 4
+  },
+  {
+   "net": "RLY_PWM",
+   "ident": "RLY_PWM",
+   "pins": 2
+  },
+  {
+   "net": "RON15",
+   "ident": "RON15",
+   "pins": 2
+  },
+  {
+   "net": "RON3",
+   "ident": "RON3",
+   "pins": 2
+  },
+  {
+   "net": "SEC_A",
+   "ident": "SEC_A",
+   "pins": 4
+  },
+  {
+   "net": "SEC_B",
+   "ident": "SEC_B",
+   "pins": 4
+  },
+  {
+   "net": "SNB",
+   "ident": "SNB",
+   "pins": 2
+  },
+  {
+   "net": "SNS_EN_N",
+   "ident": "SNS_EN_N",
+   "pins": 3
+  },
+  {
+   "net": "SW15",
+   "ident": "SW15",
+   "pins": 4
+  },
+  {
+   "net": "SW3",
+   "ident": "SW3",
+   "pins": 4
+  },
+  {
+   "net": "SWCLK",
+   "ident": "SWCLK",
+   "pins": 2
+  },
+  {
+   "net": "SWDIO",
+   "ident": "SWDIO",
+   "pins": 2
+  },
+  {
+   "net": "SW_A",
+   "ident": "SW_A",
+   "pins": 10
+  },
+  {
+   "net": "SW_B",
+   "ident": "SW_B",
+   "pins": 10
+  },
+  {
+   "net": "SW_EN",
+   "ident": "SW_EN",
+   "pins": 3
+  },
+  {
+   "net": "SW_G",
+   "ident": "SW_G",
+   "pins": 7
+  },
+  {
+   "net": "SW_HF",
+   "ident": "SW_HF",
+   "pins": 5
+  },
+  {
+   "net": "SW_HF_K",
+   "ident": "SW_HF_K",
+   "pins": 4
+  },
+  {
+   "net": "SW_LF",
+   "ident": "SW_LF",
+   "pins": 8
+  },
+  {
+   "net": "SW_LF_K",
+   "ident": "SW_LF_K",
+   "pins": 4
+  },
+  {
+   "net": "UART_RX",
+   "ident": "UART_RX",
+   "pins": 2
+  },
+  {
+   "net": "UART_TX",
+   "ident": "UART_TX",
+   "pins": 2
+  },
+  {
+   "net": "VBAT_S",
+   "ident": "VBAT_S",
+   "pins": 4
+  },
+  {
+   "net": "VBD1",
+   "ident": "VBD1",
+   "pins": 2
+  },
+  {
+   "net": "VBD2",
+   "ident": "VBD2",
+   "pins": 2
+  },
+  {
+   "net": "VBUS_N",
+   "ident": "VBUS_N",
+   "pins": 3
+  },
+  {
+   "net": "VBUS_P",
+   "ident": "VBUS_P",
+   "pins": 3
+  },
+  {
+   "net": "VB_S",
+   "ident": "VB_S",
+   "pins": 4
+  },
+  {
+   "net": "VIN",
+   "ident": "VIN",
+   "pins": 38
+  },
+  {
+   "net": "VOUT_N",
+   "ident": "VOUT_N",
+   "pins": 3
+  },
+  {
+   "net": "VOUT_P",
+   "ident": "VOUT_P",
+   "pins": 3
+  },
+  {
+   "net": "VO_N",
+   "ident": "VO_N",
+   "pins": 4
+  },
+  {
+   "net": "VO_N1",
+   "ident": "VO_N1",
+   "pins": 2
+  },
+  {
+   "net": "VO_N2",
+   "ident": "VO_N2",
+   "pins": 2
+  },
+  {
+   "net": "VO_P",
+   "ident": "VO_P",
+   "pins": 4
+  },
+  {
+   "net": "VO_P1",
+   "ident": "VO_P1",
+   "pins": 2
+  },
+  {
+   "net": "VO_P2",
+   "ident": "VO_P2",
+   "pins": 2
+  }
+ ],
+ "name": "solar_inverter_48v_2kw",
+ "source": "solar_inverter_48v_2kw.kicad_sch",
+ "generated": "2026-12-21T21:06:25"
+}
